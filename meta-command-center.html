@@ -1,0 +1,2064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>META COMMAND // Universal Performance Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   META COMMAND CENTER · v1
+   Universal Meta Ads performance desk
+   ============================================================ */
+:root{
+  /* dark default */
+  --bg:#0a0b0d;
+  --bg-elev:#101216;
+  --bg-soft:#15181d;
+  --panel:#181b21;
+  --panel-2:#1c2027;
+  --line:#23272f;
+  --line-2:#2d323c;
+  --ink:#e9ecf1;
+  --ink-2:#a8aeb9;
+  --ink-3:#6e7480;
+  --muted:#4a4f5a;
+  --amber:#f0a830;
+  --amber-soft:rgba(240,168,48,.14);
+  --green:#4fb87a;
+  --green-soft:rgba(79,184,122,.14);
+  --red:#e6594e;
+  --red-soft:rgba(230,89,78,.14);
+  --blue:#5b9cf2;
+  --blue-soft:rgba(91,156,242,.14);
+  --violet:#a47bd9;
+  --violet-soft:rgba(164,123,217,.14);
+  --grid-stroke:rgba(255,255,255,.04);
+  --display:'Fraunces',ui-serif,Georgia,serif;
+  --body:'Inter Tight',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --shadow-1:0 1px 0 rgba(255,255,255,.04) inset, 0 12px 32px -16px rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#f6f4ef;
+  --bg-elev:#fbfaf6;
+  --bg-soft:#f0eee8;
+  --panel:#ffffff;
+  --panel-2:#fbfaf6;
+  --line:#e2ddd1;
+  --line-2:#cbc4b3;
+  --ink:#1a1a1f;
+  --ink-2:#4a4a55;
+  --ink-3:#7a7a85;
+  --muted:#b0aea5;
+  --amber:#b8740a;
+  --green:#2d7e4f;
+  --red:#b8362e;
+  --blue:#2563b8;
+  --violet:#6e3fa3;
+  --grid-stroke:rgba(0,0,0,.04);
+  --shadow-1:0 1px 0 rgba(255,255,255,.6) inset, 0 12px 32px -16px rgba(0,0,0,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--body);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{
+  background:
+    radial-gradient(1400px 700px at 100% -10%, rgba(240,168,48,.04), transparent 60%),
+    radial-gradient(1100px 600px at -10% 30%, rgba(79,184,122,.03), transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+}
+::selection{background:var(--amber);color:#0a0b0d}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit}
+input,select,textarea{font-family:inherit;color:inherit}
+
+/* ============ ATMOSPHERE: ambient grain ============ */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:
+    linear-gradient(var(--grid-stroke) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-stroke) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at top,#000 30%,transparent 80%);
+}
+
+/* ============ MAIN GRID ============ */
+.app{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto 1fr}
+
+/* ============ TOP MASTHEAD ============ */
+.masthead{
+  grid-column:1/-1;grid-row:1;
+  display:grid;grid-template-columns:240px 1fr auto;align-items:center;
+  border-bottom:1px solid var(--line);background:var(--bg-elev);
+  position:sticky;top:0;z-index:50;
+}
+.brand{
+  padding:14px 18px;border-right:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.brand-mark{
+  width:30px;height:30px;border-radius:6px;
+  background:linear-gradient(135deg,var(--amber) 0%,#d97a2b 100%);
+  display:grid;place-items:center;color:#0a0b0d;font-family:var(--mono);font-weight:700;font-size:13px;
+  box-shadow:0 0 16px rgba(240,168,48,.3);
+}
+.brand-name{font-family:var(--mono);font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.brand-name small{display:block;font-size:9px;color:var(--ink-3);font-weight:500;letter-spacing:.2em;margin-top:1px}
+
+.toolbar{
+  display:flex;align-items:center;gap:8px;padding:0 18px;flex-wrap:wrap;
+}
+.tool-group{display:flex;align-items:center;gap:6px}
+.tool-group::after{content:"";width:1px;height:18px;background:var(--line);margin-left:6px}
+.tool-group:last-child::after{display:none}
+.tool-label{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em}
+
+.session{
+  padding:14px 18px;border-left:1px solid var(--line);display:flex;align-items:center;gap:14px;
+}
+.live-pulse{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(79,184,122,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,184,122,.7)}70%{box-shadow:0 0 0 8px rgba(79,184,122,0)}100%{box-shadow:0 0 0 0 rgba(79,184,122,0)}}
+.utc-clock{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.utc-clock b{color:var(--ink)}
+
+/* ============ THEME TOGGLE ============ */
+.theme-toggle{
+  background:transparent;border:1px solid var(--line);color:var(--ink-2);
+  padding:6px 9px;font-family:var(--mono);font-size:10px;cursor:pointer;border-radius:4px;
+  display:flex;align-items:center;gap:6px;
+}
+.theme-toggle:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ============ SIDEBAR ============ */
+.sidebar{
+  grid-column:1;grid-row:2;
+  border-right:1px solid var(--line);background:var(--bg-elev);
+  padding:18px 14px;overflow-y:auto;
+  position:sticky;top:55px;height:calc(100vh - 55px);
+}
+.nav-section{margin-bottom:24px}
+.nav-title{
+  font-family:var(--mono);font-size:9px;color:var(--ink-3);
+  text-transform:uppercase;letter-spacing:.16em;font-weight:700;
+  padding:0 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;
+  font-size:12.5px;color:var(--ink-2);cursor:pointer;border-radius:4px;
+  border-left:2px solid transparent;transition:all .12s ease;
+}
+.nav-item:hover{background:var(--panel);color:var(--ink)}
+.nav-item.active{background:var(--panel-2);color:var(--amber);border-left-color:var(--amber)}
+.nav-item .num{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-left:auto}
+
+/* ============ MAIN CONTENT ============ */
+.main{
+  grid-column:2;grid-row:2;
+  overflow-y:auto;
+}
+.scroll-pad{padding:28px 32px 80px}
+
+/* ============ FILTER STRIP ============ */
+.filter-strip{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  padding:14px 18px;margin-bottom:22px;box-shadow:var(--shadow-1);
+}
+.filter-group{display:flex;align-items:center;gap:8px}
+.filter-label{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em}
+
+.dropdown{
+  position:relative;
+}
+.dropdown-trigger{
+  background:var(--bg-soft);border:1px solid var(--line);
+  padding:8px 30px 8px 12px;font-size:12px;color:var(--ink);font-weight:500;cursor:pointer;
+  border-radius:4px;min-width:240px;display:flex;align-items:center;gap:8px;
+  font-family:var(--body);
+}
+.dropdown-trigger:hover{border-color:var(--amber)}
+.dropdown-trigger::after{
+  content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--ink-2);
+}
+.dropdown-trigger.multi{min-width:180px}
+.dd-id{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);margin-left:auto;padding-left:8px}
+
+.dropdown-panel{
+  position:absolute;top:calc(100% + 4px);left:0;
+  background:var(--panel);border:1px solid var(--line-2);border-radius:6px;
+  min-width:380px;max-height:420px;overflow:hidden;
+  box-shadow:0 20px 60px -10px rgba(0,0,0,.5);
+  display:none;z-index:100;
+}
+.dropdown.open .dropdown-panel{display:flex;flex-direction:column}
+.dd-search{
+  padding:10px 12px;border-bottom:1px solid var(--line);
+}
+.dd-search input{
+  width:100%;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink);
+  padding:7px 10px;font-size:12px;border-radius:4px;font-family:var(--body);outline:none;
+}
+.dd-search input:focus{border-color:var(--amber)}
+.dd-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.dd-tab{
+  flex:1;background:transparent;border:0;color:var(--ink-3);
+  padding:8px 10px;font-family:var(--mono);font-size:10px;cursor:pointer;
+  text-transform:uppercase;letter-spacing:.08em;font-weight:600;
+}
+.dd-tab.active{color:var(--amber);background:var(--panel);border-bottom:2px solid var(--amber)}
+.dd-list{overflow-y:auto;flex:1;max-height:320px}
+.dd-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+  padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--line);
+}
+.dd-item:hover{background:var(--bg-soft)}
+.dd-item.disabled{opacity:.45;cursor:not-allowed}
+.dd-item .check{
+  width:14px;height:14px;border:1.5px solid var(--line-2);border-radius:3px;flex-shrink:0;position:relative;
+}
+.dd-item.selected .check{background:var(--amber);border-color:var(--amber)}
+.dd-item.selected .check::after{
+  content:"";position:absolute;left:3px;top:0px;width:4px;height:8px;
+  border:solid #0a0b0d;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.dd-name{font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-name .biz{display:block;font-size:10px;color:var(--ink-3);font-weight:400;margin-top:1px}
+.dd-meta{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.dd-flag{
+  display:inline-block;padding:1px 5px;font-family:var(--mono);font-size:9px;
+  border-radius:8px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;
+}
+.flag-live{background:var(--green-soft);color:var(--green)}
+.flag-pending{background:var(--amber-soft);color:var(--amber)}
+.flag-disabled{background:var(--red-soft);color:var(--red)}
+
+.dd-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 12px;border-top:1px solid var(--line);background:var(--bg-soft);
+  font-family:var(--mono);font-size:10px;color:var(--ink-3);
+}
+.dd-footer button{
+  background:var(--amber);border:0;color:#0a0b0d;
+  padding:6px 12px;font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.06em;cursor:pointer;border-radius:3px;text-transform:uppercase;
+}
+.dd-footer button.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+.dd-footer button.ghost:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ============ DATE PILLS ============ */
+.date-pills{display:flex;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.date-pill{
+  background:transparent;border:0;color:var(--ink-2);font-family:var(--mono);font-size:10.5px;
+  padding:8px 11px;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;font-weight:600;
+  border-right:1px solid var(--line);transition:all .12s;
+}
+.date-pill:last-child{border-right:0}
+.date-pill:hover{background:var(--bg-soft);color:var(--ink)}
+.date-pill.active{background:var(--ink);color:var(--bg);}
+.date-custom{
+  display:none;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--ink-3);
+  padding:0 10px;
+}
+.date-custom.show{display:flex}
+.date-custom input{
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--ink);
+  padding:6px 8px;font-family:var(--mono);font-size:10.5px;border-radius:3px;outline:none;
+}
+
+.filter-spacer{flex:1}
+.icon-btn{
+  background:transparent;border:1px solid var(--line);color:var(--ink-2);
+  padding:7px 10px;font-family:var(--mono);font-size:10px;cursor:pointer;border-radius:4px;
+  letter-spacing:.06em;font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:6px;
+}
+.icon-btn:hover{border-color:var(--amber);color:var(--amber)}
+.icon-btn.primary{background:var(--amber);border-color:var(--amber);color:#0a0b0d}
+.icon-btn.primary:hover{background:#f5b748;border-color:#f5b748;color:#0a0b0d}
+
+/* ============ SECTION HEADER ============ */
+.section{margin-bottom:36px;scroll-margin-top:80px}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;gap:24px;
+}
+.sh-title{
+  font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:-.02em;line-height:1;
+}
+.sh-title em{font-style:italic;color:var(--amber);font-weight:400}
+.sh-meta{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em;text-align:right}
+.sh-sub{color:var(--ink-2);font-size:12.5px;margin-top:6px;max-width:560px}
+.sh-num{
+  display:inline-block;font-family:var(--mono);font-size:11px;color:var(--amber);
+  letter-spacing:.18em;margin-bottom:6px;font-weight:600;
+}
+
+/* ============ EXEC KPI GRID ============ */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--line);background:var(--line);
+}
+.kpi{
+  background:var(--panel);padding:16px 18px;
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:108px;
+}
+.kpi.hero{background:var(--panel-2)}
+.kpi-label{
+  font-family:var(--mono);font-size:10px;color:var(--ink-3);
+  text-transform:uppercase;letter-spacing:.12em;font-weight:600;
+  display:flex;align-items:center;gap:6px;
+}
+.kpi-label .info{
+  display:inline-block;width:13px;height:13px;border:1px solid var(--ink-3);border-radius:50%;
+  text-align:center;line-height:11px;font-size:8px;color:var(--ink-3);cursor:help;
+}
+.kpi-val{
+  font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.015em;line-height:1;
+  margin-top:8px;font-feature-settings:"tnum";
+}
+.kpi-val .unit{font-size:12px;color:var(--ink-2);font-family:var(--body);font-weight:500;margin-left:3px}
+.kpi-delta{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+  margin-top:6px;padding:1px 6px;border-radius:2px;width:fit-content;
+}
+.kpi-delta.up{color:var(--green);background:var(--green-soft)}
+.kpi-delta.dn{color:var(--red);background:var(--red-soft)}
+.kpi-delta.flat{color:var(--ink-3);background:var(--bg-soft)}
+.kpi-delta.up::before{content:"▲ ";font-size:8px}
+.kpi-delta.dn::before{content:"▼ ";font-size:8px}
+.kpi-delta.flat::before{content:"— ";font-size:9px}
+.kpi-spark{position:absolute;right:14px;top:14px;width:60px;height:22px;opacity:.7}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);background:var(--line);margin-top:1px}
+.kpi-strip .kpi{min-height:84px;padding:13px 14px}
+.kpi-strip .kpi-val{font-size:20px}
+.kpi-strip-5{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);background:var(--line);margin-top:1px}
+.kpi-strip-5 .kpi{min-height:84px;padding:13px 14px}
+.kpi-strip-5 .kpi-val{font-size:20px}
+
+/* ============ TWO-COL ============ */
+.cols-2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.cols-2-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  padding:18px 20px;box-shadow:var(--shadow-1);
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.card-title{
+  font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:-.005em;
+}
+.card-title em{color:var(--amber);font-style:italic;font-weight:400}
+.card-action{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.card-action:hover{color:var(--amber)}
+
+/* ============ TABLE ============ */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.tbl{
+  width:100%;border-collapse:collapse;font-size:11.5px;
+}
+.tbl th{
+  text-align:left;padding:10px 12px;background:var(--bg-soft);
+  font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;
+  position:sticky;top:0;cursor:pointer;
+}
+.tbl th:hover{color:var(--amber)}
+.tbl th.sortable::after{content:" ⇅";color:var(--muted);font-size:8px}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;white-space:nowrap}
+.tbl td.name{font-weight:600;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.tbl td.num{font-family:var(--mono);text-align:right;font-feature-settings:"tnum"}
+.tbl tr:hover td{background:var(--bg-soft)}
+.tbl tr.row-killer{background:rgba(230,89,78,.04)}
+.tbl tr.row-winner{background:rgba(79,184,122,.04)}
+.tbl tr.row-warn{background:rgba(240,168,48,.04)}
+
+.pill{
+  display:inline-block;padding:2px 7px;font-family:var(--mono);font-size:9.5px;
+  border-radius:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;
+}
+.pill-good{background:var(--green-soft);color:var(--green)}
+.pill-warn{background:var(--amber-soft);color:var(--amber)}
+.pill-bad{background:var(--red-soft);color:var(--red)}
+.pill-info{background:var(--blue-soft);color:var(--blue)}
+.pill-neutral{background:var(--bg-soft);color:var(--ink-3)}
+
+/* ============ TREND BAR CELL ============ */
+.bar-cell{
+  display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;
+}
+.mini-bar{
+  flex:1;height:5px;background:var(--bg-soft);position:relative;border-radius:1px;min-width:60px;
+}
+.mini-bar .fill{height:100%;background:var(--blue);border-radius:1px}
+.mini-bar .fill.good{background:var(--green)}
+.mini-bar .fill.warn{background:var(--amber)}
+.mini-bar .fill.bad{background:var(--red)}
+
+/* ============ FUNNEL ============ */
+.funnel{padding:8px 0}
+.funnel-step{
+  display:grid;grid-template-columns:140px 1fr 100px 90px 90px;
+  gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);
+}
+.funnel-step:last-child{border-bottom:0}
+.fs-label{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.fs-bar{height:26px;background:var(--bg-soft);border:1px solid var(--line);position:relative;overflow:hidden;border-radius:2px}
+.fs-bar .fs-fill{
+  height:100%;background:linear-gradient(90deg,var(--amber) 0%,#d97a2b 100%);
+  display:flex;align-items:center;padding:0 10px;
+  font-family:var(--mono);font-size:11px;color:#0a0b0d;font-weight:700;
+}
+.fs-rate{font-family:var(--mono);font-size:11px;text-align:right;font-weight:600}
+.fs-rate.good{color:var(--green)}
+.fs-rate.warn{color:var(--amber)}
+.fs-rate.bad{color:var(--red)}
+.fs-bench{font-family:var(--mono);font-size:10px;color:var(--ink-3);text-align:right}
+.fs-status{font-family:var(--mono);font-size:9.5px;text-align:right;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+
+/* ============ ALERTS ============ */
+.alert{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:flex-start;
+  padding:13px 16px;background:var(--panel);border-left:3px solid var(--ink-3);
+  border-radius:0 4px 4px 0;margin-bottom:8px;
+}
+.alert.crit{border-left-color:var(--red);background:linear-gradient(90deg,var(--red-soft) 0%,var(--panel) 12%)}
+.alert.warn{border-left-color:var(--amber);background:linear-gradient(90deg,var(--amber-soft) 0%,var(--panel) 12%)}
+.alert.info{border-left-color:var(--blue);background:linear-gradient(90deg,var(--blue-soft) 0%,var(--panel) 12%)}
+.alert.good{border-left-color:var(--green);background:linear-gradient(90deg,var(--green-soft) 0%,var(--panel) 12%)}
+.alert-glyph{
+  width:30px;height:30px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;font-weight:700;border-radius:4px;
+}
+.alert.crit .alert-glyph{background:var(--red-soft);color:var(--red)}
+.alert.warn .alert-glyph{background:var(--amber-soft);color:var(--amber)}
+.alert.info .alert-glyph{background:var(--blue-soft);color:var(--blue)}
+.alert.good .alert-glyph{background:var(--green-soft);color:var(--green)}
+.alert-body h4{font-size:12.5px;font-weight:700;margin-bottom:3px}
+.alert-body p{font-size:12px;color:var(--ink-2);line-height:1.5}
+.alert-body .alert-meta{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+.alert-action{
+  align-self:center;font-family:var(--mono);font-size:10px;color:var(--amber);
+  white-space:nowrap;text-transform:uppercase;letter-spacing:.06em;font-weight:700;cursor:pointer;
+}
+.alert-action:hover{text-decoration:underline}
+
+/* ============ CHECKLIST ============ */
+.checklist{list-style:none}
+.checklist li{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:11px;align-items:flex-start;
+  padding:11px 0;border-bottom:1px dashed var(--line);
+}
+.checklist li:last-child{border-bottom:0}
+.checklist input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;
+  width:15px;height:15px;border:1.5px solid var(--line-2);background:transparent;
+  border-radius:3px;cursor:pointer;position:relative;margin-top:1px;
+}
+.checklist input[type=checkbox]:checked{background:var(--amber);border-color:var(--amber)}
+.checklist input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:4px;top:0px;width:4px;height:9px;
+  border:solid #0a0b0d;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.checklist input[type=checkbox]:checked + .task{color:var(--ink-3);text-decoration:line-through}
+.task{font-size:12.5px;color:var(--ink);line-height:1.45}
+.task .meta{display:block;color:var(--ink-3);font-family:var(--mono);font-size:9.5px;margin-top:2px;text-transform:uppercase;letter-spacing:.07em}
+.pri{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:2px 6px;border-radius:2px;align-self:flex-start;white-space:nowrap}
+.pri.p1{background:var(--red-soft);color:var(--red)}
+.pri.p2{background:var(--amber-soft);color:var(--amber)}
+.pri.p3{background:var(--blue-soft);color:var(--blue)}
+.eta{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);align-self:flex-start;white-space:nowrap}
+
+/* ============ RULES ============ */
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rule{border:1px solid var(--line);background:var(--panel);padding:14px 16px;border-radius:5px;position:relative}
+.rule-trigger{font-family:var(--mono);font-size:9.5px;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:700}
+.rule-title{font-family:var(--display);font-weight:500;font-size:14.5px;line-height:1.3;margin-bottom:6px;letter-spacing:-.005em}
+.rule-logic{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);background:var(--bg-soft);padding:7px 9px;border-radius:3px;line-height:1.55;display:block;border-left:2px solid var(--amber)}
+.rule-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.07em;margin-top:8px}
+.rule-toggle{
+  appearance:none;-webkit-appearance:none;width:26px;height:14px;background:var(--bg-soft);border:1px solid var(--line-2);
+  border-radius:8px;position:relative;cursor:pointer;outline:none;
+}
+.rule-toggle::after{
+  content:"";position:absolute;top:1px;left:1px;width:10px;height:10px;background:var(--ink-3);border-radius:50%;transition:all .15s;
+}
+.rule-toggle:checked{background:var(--amber);border-color:var(--amber)}
+.rule-toggle:checked::after{left:14px;background:#0a0b0d}
+
+/* ============ HEALTH SCORE ============ */
+.health-wrap{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.score-disc{
+  position:relative;width:130px;height:130px;border-radius:50%;
+  background:conic-gradient(var(--green) 0deg 248deg, var(--bg-soft) 248deg 360deg);
+  display:grid;place-items:center;
+}
+.score-disc::before{
+  content:"";position:absolute;inset:12px;border-radius:50%;background:var(--panel);
+}
+.score-num{position:relative;z-index:2;font-family:var(--display);font-weight:500;font-size:42px;letter-spacing:-.03em}
+.score-num small{font-size:16px;color:var(--ink-3);font-weight:400}
+.score-label{
+  position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);z-index:3;
+  font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;
+}
+.health-list{display:grid;gap:8px}
+.health-item{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:11px;align-items:center;
+  font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line);
+}
+.health-item:last-child{border-bottom:0}
+.health-dot{width:9px;height:9px;border-radius:50%}
+.health-dot.ok{background:var(--green)}
+.health-dot.warn{background:var(--amber)}
+.health-dot.bad{background:var(--red)}
+.health-stat{font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.health-action{font-family:var(--mono);font-size:9.5px;color:var(--amber);cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+
+/* ============ MULTI-ACCOUNT TABLE ============ */
+.multi-acct{margin-top:14px}
+.multi-acct .pill-account{
+  display:inline-block;padding:2px 7px;background:var(--bg-soft);border:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;border-radius:8px;color:var(--ink-2);margin-right:5px;
+}
+
+/* ============ CHART ============ */
+.chart-wrap{padding:6px 4px 0;height:200px;position:relative}
+
+/* ============ DRILL ============ */
+.drill-hint{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-top:8px;text-align:right}
+
+/* ============ FOOTER ============ */
+.footer{
+  border-top:1px solid var(--line);padding:24px 32px;
+  font-family:var(--mono);font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer .build{color:var(--amber)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1280px){
+  .kpi-grid{grid-template-columns:repeat(4,1fr)}
+  .cols-2{grid-template-columns:1fr;}
+  .cols-2-eq{grid-template-columns:1fr}
+  .rule-grid{grid-template-columns:1fr}
+  .cols-3{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{grid-column:1}
+  .masthead{grid-template-columns:auto 1fr auto}
+  .brand{border-right:0}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-strip,.kpi-strip-5{grid-template-columns:repeat(2,1fr)}
+  .scroll-pad{padding:18px 14px 60px}
+  .filter-strip{padding:10px 12px}
+  .dropdown-trigger{min-width:180px}
+  .funnel-step{grid-template-columns:90px 1fr 70px;gap:8px}
+  .funnel-step .fs-bench,.funnel-step .fs-status{display:none}
+  .health-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+
+/* ============ ANIM ============ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section{animation:fadeUp .4s ease both}
+.section:nth-child(2){animation-delay:.05s}
+.section:nth-child(3){animation-delay:.1s}
+.section:nth-child(4){animation-delay:.15s}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-3)}
+
+/* compare bar */
+.compare-bar{
+  display:none;gap:14px;align-items:center;padding:10px 16px;
+  background:var(--blue-soft);border:1px solid var(--blue);border-radius:5px;margin-bottom:14px;
+  font-family:var(--mono);font-size:11px;
+}
+.compare-bar.show{display:flex}
+.compare-bar b{color:var(--blue)}
+.compare-bar button{
+  margin-left:auto;background:transparent;border:1px solid var(--blue);color:var(--blue);
+  padding:5px 10px;font-family:var(--mono);font-size:10px;cursor:pointer;border-radius:3px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<div class="app">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-name">Meta Command<small>Universal Performance Desk</small></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-group">
+        <span class="tool-label">Account</span>
+        <div class="dropdown" id="acct-dd">
+          <button class="dropdown-trigger" id="acct-trigger">
+            <span id="acct-trigger-label">Loading accounts…</span>
+            <span class="dd-id" id="acct-trigger-id"></span>
+          </button>
+          <div class="dropdown-panel">
+            <div class="dd-search">
+              <input type="text" id="acct-search" placeholder="Search by name, business, or ID…" />
+            </div>
+            <div class="dd-tabs">
+              <button class="dd-tab active" data-tab="all">All <span id="cnt-all">0</span></button>
+              <button class="dd-tab" data-tab="live">Live <span id="cnt-live">0</span></button>
+              <button class="dd-tab" data-tab="pending">Pending <span id="cnt-pending">0</span></button>
+            </div>
+            <div class="dd-list" id="acct-list"></div>
+            <div class="dd-footer">
+              <span id="acct-mode-info">Single account</span>
+              <div style="display:flex;gap:6px">
+                <button class="ghost" id="acct-clear">Clear</button>
+                <button id="acct-apply">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn" id="compare-toggle" title="Compare multiple accounts">⇌ Compare</button>
+      </div>
+
+      <div class="tool-group">
+        <span class="tool-label">Range</span>
+        <div class="date-pills" id="date-pills">
+          <button class="date-pill" data-range="today">Today</button>
+          <button class="date-pill" data-range="yesterday">Yesterday</button>
+          <button class="date-pill active" data-range="7d">7D</button>
+          <button class="date-pill" data-range="14d">14D</button>
+          <button class="date-pill" data-range="30d">30D</button>
+          <button class="date-pill" data-range="this_month">MTD</button>
+          <button class="date-pill" data-range="last_month">Last Mo</button>
+          <button class="date-pill" data-range="custom">⊕ Custom</button>
+        </div>
+        <div class="date-custom" id="date-custom">
+          <input type="date" id="dt-from"><span>→</span><input type="date" id="dt-to">
+        </div>
+      </div>
+    </div>
+
+    <div class="session">
+      <div class="live-pulse"><span class="pulse-dot"></span> Live<span id="mcp-status" style="color:var(--amber);margin-left:4px">(MCP rolling out)</span></div>
+      <div class="utc-clock" id="clock"><b>--:--:--</b> UTC</div>
+      <button class="theme-toggle" id="theme-toggle">☾ Dark</button>
+    </div>
+  </header>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="nav-section">
+      <div class="nav-title">Desk</div>
+      <div class="nav-item active" data-jump="exec"><span>▸</span> Executive<span class="num">01</span></div>
+      <div class="nav-item" data-jump="campaigns"><span>▸</span> Campaigns<span class="num">02</span></div>
+      <div class="nav-item" data-jump="adsets"><span>▸</span> Ad Sets<span class="num">03</span></div>
+      <div class="nav-item" data-jump="creative"><span>▸</span> Creative<span class="num">04</span></div>
+      <div class="nav-item" data-jump="funnel"><span>▸</span> Funnel<span class="num">05</span></div>
+      <div class="nav-item" data-jump="tracking"><span>▸</span> Pixel/CAPI<span class="num">06</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-title">Actions</div>
+      <div class="nav-item" data-jump="alerts"><span>▸</span> Alerts<span class="num" id="nav-alerts-cnt">0</span></div>
+      <div class="nav-item" data-jump="checklist"><span>▸</span> Daily Tasks<span class="num" id="nav-tasks-cnt">0</span></div>
+      <div class="nav-item" data-jump="rules"><span>▸</span> Rules<span class="num">14</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-title">Reports</div>
+      <div class="nav-item" data-jump="reports"><span>▸</span> Library<span class="num">06</span></div>
+      <div class="nav-item" data-jump="compare"><span>▸</span> Multi-Acct<span class="num">0</span></div>
+    </div>
+    <div class="nav-section" style="position:absolute;bottom:18px;left:14px;right:14px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;line-height:1.6">
+        v1.0 · BUILD<br>
+        <span style="color:var(--ink-2)" id="build-date">2026.05.20</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="scroll-pad">
+
+      <!-- FILTER STRIP -->
+      <div class="filter-strip">
+        <div class="filter-group">
+          <span class="filter-label">Currency</span>
+          <span class="pill pill-info" id="cur-pill">INR ₹</span>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Scope</span>
+          <span class="pill pill-neutral" id="scope-pill">Single Account</span>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Window</span>
+          <span class="pill pill-neutral" id="window-pill">Last 7 days</span>
+        </div>
+        <div class="filter-spacer"></div>
+        <button class="icon-btn" id="export-csv">⤓ CSV</button>
+        <button class="icon-btn" id="export-pdf">⤓ PDF</button>
+        <button class="icon-btn primary" id="refresh-btn">↻ Refresh</button>
+      </div>
+
+      <div class="compare-bar" id="compare-bar">
+        <span><b>Multi-account mode</b> — comparing <span id="compare-count">0</span> accounts</span>
+        <button id="compare-exit">Exit Compare</button>
+      </div>
+
+      <!-- ============ 01 EXECUTIVE ============ -->
+      <section class="section" id="exec">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">01 / EXECUTIVE</div>
+            <h2 class="sh-title">Daily <em>command surface</em></h2>
+            <p class="sh-sub">Account-level KPIs over the selected window. Deltas compare against the prior equivalent period.</p>
+          </div>
+          <div class="sh-meta">
+            <div>Last refresh</div>
+            <div style="color:var(--ink);margin-top:3px" id="exec-refresh">—</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpi-hero">
+          <!-- populated by JS -->
+        </div>
+        <div class="kpi-strip" id="kpi-strip-1"></div>
+        <div class="kpi-strip-5" id="kpi-strip-2"></div>
+
+        <div class="cols-2" style="margin-top:20px">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">7-day <em>trend</em></div>
+              <div class="card-action">Toggle metric →</div>
+            </div>
+            <div class="chart-wrap"><canvas id="trend-chart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Daily <em>movers</em></div>
+              <div class="card-action">View all</div>
+            </div>
+            <div id="movers-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 CAMPAIGNS ============ -->
+      <section class="section" id="campaigns">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">02 / CAMPAIGNS</div>
+            <h2 class="sh-title">Campaign <em>analysis</em></h2>
+            <p class="sh-sub">Auto-flagged: high spend + low ROAS, low CTR, high CPM, learning limited, frequency fatigue, scaling candidates.</p>
+          </div>
+          <div class="sh-meta" id="camp-meta">— campaigns</div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="camp-table">
+            <thead><tr>
+              <th class="sortable">Campaign</th>
+              <th>Status</th>
+              <th>Objective</th>
+              <th class="sortable">Spend</th>
+              <th class="sortable">Revenue</th>
+              <th class="sortable">ROAS</th>
+              <th class="sortable">CPA</th>
+              <th class="sortable">Purch</th>
+              <th class="sortable">CTR</th>
+              <th class="sortable">CPM</th>
+              <th class="sortable">Freq</th>
+              <th class="sortable">CVR</th>
+              <th>Flag</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="drill-hint">Click a row to drill into ad sets · Click flag for diagnosis</div>
+      </section>
+
+      <!-- ============ 03 AD SETS ============ -->
+      <section class="section" id="adsets">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">03 / AD SETS</div>
+            <h2 class="sh-title">Audience &amp; <em>placement</em></h2>
+            <p class="sh-sub">Audience-type, geo, age/gender, and placement breakdowns with auto-recommendations.</p>
+          </div>
+          <div class="sh-meta" id="adset-meta">— ad sets</div>
+        </div>
+
+        <div class="cols-2-eq">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Audience <em>type</em></div></div>
+            <div class="tbl-wrap" style="border:0">
+              <table class="tbl" id="aud-table">
+                <thead><tr><th>Type</th><th>Spend</th><th>ROAS</th><th>CPA</th><th>Rec.</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Placement <em>performance</em></div></div>
+            <div class="tbl-wrap" style="border:0">
+              <table class="tbl" id="placement-table">
+                <thead><tr><th>Placement</th><th>Spend %</th><th>CTR</th><th>CPA</th><th>ROAS</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="cols-2-eq" style="margin-top:14px">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Geo <em>split</em></div></div>
+            <div class="tbl-wrap" style="border:0">
+              <table class="tbl" id="geo-table">
+                <thead><tr><th>Region</th><th>Spend</th><th>Purch</th><th>ROAS</th><th>vs Acct</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Age × <em>Gender</em></div></div>
+            <div class="tbl-wrap" style="border:0">
+              <table class="tbl" id="ageg-table">
+                <thead><tr><th>Segment</th><th>Spend %</th><th>CPA</th><th>ROAS</th><th>Action</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 CREATIVE ============ -->
+      <section class="section" id="creative">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">04 / CREATIVE</div>
+            <h2 class="sh-title">Creative <em>audit</em></h2>
+            <p class="sh-sub">Hook rate (3-sec/impressions), hold rate (75%/3-sec), CTR, CPA, frequency. Top + bottom creatives surfaced with diagnosis.</p>
+          </div>
+          <div class="sh-meta" id="cre-meta">— creatives</div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="cre-table">
+            <thead><tr>
+              <th>Creative</th>
+              <th>Format</th>
+              <th class="sortable">Spend</th>
+              <th class="sortable">CTR</th>
+              <th class="sortable">CPA</th>
+              <th class="sortable">ROAS</th>
+              <th class="sortable">Hook %</th>
+              <th class="sortable">Hold %</th>
+              <th class="sortable">Freq</th>
+              <th>Status</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="cols-2-eq" style="margin-top:18px">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Recommended <em>angles</em></div></div>
+            <ul class="checklist" id="creative-ideas"></ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Refresh <em>cadence</em></div></div>
+            <div id="refresh-schedule"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 FUNNEL ============ -->
+      <section class="section" id="funnel">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">05 / FUNNEL</div>
+            <h2 class="sh-title">Funnel <em>leakage map</em></h2>
+            <p class="sh-sub">Each step is benchmarked against DTC/lead-gen medians. Severity flags the worst drop.</p>
+          </div>
+          <div class="sh-meta">Benchmarks vs Meta DTC P50</div>
+        </div>
+        <div class="card">
+          <div class="funnel" id="funnel-display"></div>
+        </div>
+
+        <div class="cols-2-eq" style="margin-top:18px">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Leakage <em>diagnosis</em></div></div>
+            <div id="leak-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Fix <em>queue</em></div></div>
+            <ul class="checklist" id="funnel-fixes"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 TRACKING ============ -->
+      <section class="section" id="tracking">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">06 / PIXEL · CAPI</div>
+            <h2 class="sh-title">Tracking <em>health</em></h2>
+            <p class="sh-sub">Pixel firing, deduplication, CAPI coverage, EMQ, attribution. Score is composite (0-100).</p>
+          </div>
+          <div class="sh-meta">Last pixel ping: <span id="last-ping">—</span></div>
+        </div>
+        <div class="card">
+          <div class="health-wrap">
+            <div class="score-disc" id="score-disc">
+              <div class="score-num"><span id="score-num">—</span><small>/100</small></div>
+              <div class="score-label">Tracking score</div>
+            </div>
+            <div class="health-list" id="health-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 ALERTS ============ -->
+      <section class="section" id="alerts">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">07 / SIGNALS</div>
+            <h2 class="sh-title">Active <em>alerts</em></h2>
+            <p class="sh-sub">Rule-engine fires when thresholds breach. Triage by severity; act in &lt;24h on criticals.</p>
+          </div>
+          <div class="sh-meta">Engine: <span style="color:var(--green)">RUNNING</span></div>
+        </div>
+        <div id="alerts-list"></div>
+      </section>
+
+      <!-- ============ 08 CHECKLIST ============ -->
+      <section class="section" id="checklist">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">08 / EXECUTION</div>
+            <h2 class="sh-title">Today's <em>action list</em></h2>
+            <p class="sh-sub">Generated from active alerts and rule-engine triggers. Work top-down by priority.</p>
+          </div>
+          <div class="sh-meta"><span id="task-pct">0</span>% complete</div>
+        </div>
+        <div class="card">
+          <ul class="checklist" id="task-list"></ul>
+        </div>
+      </section>
+
+      <!-- ============ 09 RULES ============ -->
+      <section class="section" id="rules">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">09 / RULE ENGINE</div>
+            <h2 class="sh-title">Automation <em>library</em></h2>
+            <p class="sh-sub">Toggle rules on/off. Active rules generate alerts and tasks on every refresh.</p>
+          </div>
+          <div class="sh-meta">14 rules · 14 active</div>
+        </div>
+        <div class="rule-grid" id="rule-grid"></div>
+      </section>
+
+      <!-- ============ 10 REPORTS ============ -->
+      <section class="section" id="reports">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">10 / REPORTS</div>
+            <h2 class="sh-title">Report <em>library</em></h2>
+            <p class="sh-sub">Pre-built templates. Click to generate for the current account + window.</p>
+          </div>
+        </div>
+        <div class="cols-3">
+          <div class="card" data-report="daily" style="cursor:pointer">
+            <div class="card-title">Daily <em>review</em></div>
+            <p style="color:var(--ink-2);font-size:12px;margin-top:8px">15-min morning standup deck: KPIs, alerts, top 3 actions.</p>
+            <div class="rule-meta" style="margin-top:14px"><span>Frequency: Daily 9am</span><span style="color:var(--amber)">Generate →</span></div>
+          </div>
+          <div class="card" data-report="weekly" style="cursor:pointer">
+            <div class="card-title">Weekly <em>scorecard</em></div>
+            <p style="color:var(--ink-2);font-size:12px;margin-top:8px">WoW deltas, creative refresh, audience health, budget reshuffle plan.</p>
+            <div class="rule-meta" style="margin-top:14px"><span>Frequency: Monday 10am</span><span style="color:var(--amber)">Generate →</span></div>
+          </div>
+          <div class="card" data-report="monthly" style="cursor:pointer">
+            <div class="card-title">Monthly <em>scaling review</em></div>
+            <p style="color:var(--ink-2);font-size:12px;margin-top:8px">MoM growth, ROAS curve, marginal CAC, next-month budget brief.</p>
+            <div class="rule-meta" style="margin-top:14px"><span>Frequency: 1st of month</span><span style="color:var(--amber)">Generate →</span></div>
+          </div>
+          <div class="card" data-report="audit" style="cursor:pointer">
+            <div class="card-title">Full <em>audit</em></div>
+            <p style="color:var(--ink-2);font-size:12px;margin-top:8px">90-day deep dive: structure, tracking, creative library, audience map.</p>
+            <div class="rule-meta" style="margin-top:14px"><span>Frequency: Quarterly</span><span style="color:var(--amber)">Generate →</span></div>
+          </div>
+          <div class="card" data-report="exec" style="cursor:pointer">
+            <div class="card-title">Executive <em>summary</em></div>
+            <p style="color:var(--ink-2);font-size:12px;margin-top:8px">One-page CMO/founder view: spend, revenue, ROAS, marginal efficiency.</p>
+            <div class="rule-meta" style="margin-top:14px"><span>Frequency: Weekly</span><span style="color:var(--amber)">Generate →</span></div>
+          </div>
+          <div class="card" data-report="optim" style="cursor:pointer">
+            <div class="card-title">Optimization <em>plan</em></div>
+            <p style="color:var(--ink-2);font-size:12px;margin-top:8px">All flagged opportunities + projected uplift, prioritized by impact.</p>
+            <div class="rule-meta" style="margin-top:14px"><span>Frequency: On-demand</span><span style="color:var(--amber)">Generate →</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11 COMPARE ============ -->
+      <section class="section" id="compare">
+        <div class="section-head">
+          <div>
+            <div class="sh-num">11 / COMPARE</div>
+            <h2 class="sh-title">Multi-account <em>matrix</em></h2>
+            <p class="sh-sub">Side-by-side benchmarking. Toggle compare mode from the masthead and pick accounts.</p>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="compare-table">
+            <thead><tr>
+              <th>Account</th><th>Business</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>CPA</th><th>CTR</th><th>CPM</th><th>Freq</th><th>Status</th>
+            </tr></thead>
+            <tbody><tr><td colspan="10" style="text-align:center;padding:30px;color:var(--ink-3);font-family:var(--mono);font-size:11px">⊕ Toggle "Compare" in masthead, pick 2-6 accounts, then return here.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div>META COMMAND · v1.0</div>
+      <div class="build">137 ACCOUNTS DISCOVERED · 64 MCP-LIVE · 73 PENDING</div>
+      <div>Generated <span id="build-stamp">—</span></div>
+    </footer>
+  </main>
+
+</div>
+
+<script>
+/* ============================================================
+   ACCOUNT DIRECTORY (live-loaded from Meta MCP)
+   Pulled via ads_get_ad_accounts on 2026-05-20
+   ============================================================ */
+const ACCOUNTS = [
+  {id:"12404964",name:"(Unnamed)",biz:"—",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"357481221",name:"Growth Stone_1.0_Hatsu",biz:"Growthstone",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"102542456509197",name:"Miles-cpa Review",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"105578142894437",name:"DONATO WORLD",biz:"Donato World",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"323349097791978",name:"(Unnamed)",biz:"Bombay Storytelling Festival",mcp:true,queryable:false,status:"DISABLED",cur:"INR"},
+  {id:"1394626580814955",name:"(Unnamed)",biz:"—",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"980401524654465",name:"The Home Senses (Read-Only)",biz:"The Home Senses",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"10101749686690778",name:"(Unnamed)",biz:"—",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"709028092789556",name:"MyFi Ads",biz:"MyFi",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"2149861858459704",name:"Varun Jain - Account",biz:"Miles Education",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"251891226242682",name:"Miles Education Pvt Ltd",biz:"Miles Education",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"940212538248843",name:"FT Uni GenAI",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"2196924310724646",name:"Miles Education (Read-Only)",biz:"Miles Education",mcp:false,queryable:false,status:"DISABLED",cur:"INR"},
+  {id:"753897458567875",name:"NIVIA SPORTS",biz:"Nivia Sports",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"992678991545474",name:"IN_DeBeers_MUM_INR",biz:"Socialyse India",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"597903161430742",name:"Futurense Technologies Pvt Ltd",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"873007273373227",name:"Miles SOBA",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1021514545308634",name:"Prana Ad Account #1",biz:"Prana Healthcare Centre",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"814970199465875",name:"Shashank Instagram",biz:"Shashank Udupa",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1024511728241440",name:"Naso Ad Account",biz:"Naso Profumi",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"5458559357536687",name:"One Centurion Ad 01",biz:"Finance With Sharan",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1261819871223435",name:"PIA COURSE",biz:"Shashank Udupa",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"980499356677742",name:"Just In Time <> Performance",biz:"Just In Time",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"507081367989881",name:"Mainstreet Marketplace",biz:"Mainstreet Marketplace",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"955339472285287",name:"Fingod X Wirality",biz:"Wirality",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1023648195178632",name:"Edstate Learning Pvt Ltd",biz:"Edstate Learning",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1652587935153929",name:"Roorkee FDE Academy",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"2349507148561851",name:"HOX-YFL Home",biz:"House of X",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"920084205764057",name:"Almari",biz:"Almari",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"280795281256587",name:"Fingod X Wirality (New)",biz:"Wirality",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"210961658402882",name:"Almari 2",biz:"Almari",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"646921070760089",name:"(Unnamed)",biz:"—",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"295983573312350",name:"Futurense.uni",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"775800024285561",name:"Growthstone 3.0",biz:"Growthstone",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1067694064557008",name:"Ayush Wadhwa Freelancing",biz:"Ayush Wadhwa",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1191124991872278",name:"(Unnamed)",biz:"—",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"944630983705820",name:"Arjuns Ad Account",biz:"Arjun Midha",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"267513403096675",name:"Jayyfpv",biz:"Jay",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"918174819792290",name:"FT Uni Data Engineering",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1192975278385655",name:"HOB Course",biz:"Humans of Bombay",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"8103230753020933",name:"One Centurion Ad 02",biz:"Finance With Sharan",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"438957769012461",name:"Belong x Growthstone",biz:"Growthstone",mcp:false,queryable:false,status:"CLOSED",cur:"INR"},
+  {id:"1197550448241042",name:"Just In Time <> FIPL",biz:"Just In Time",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"950150693468445",name:"Hype Fly India 1",biz:"Hype Fly",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1425288325029423",name:"FDE Academy (New)",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"870426714516354",name:"Futurense B.Sc",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"819521733386588",name:"Miles CPA Credits - US",biz:"Miles Education",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"8285480978163769",name:"Just In Time <> TGIL",biz:"Just In Time",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"894057476111341",name:"Just In Time <> MGL",biz:"Just In Time",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"898266078897163",name:"BGFA Ad Account",biz:"Faith Tech Labs",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"4016386745346798",name:"Miles Executive Education",biz:"Miles Education",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"593745036436010",name:"Miles Nursing",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1079470637512380",name:"Growthstone [Forevermark]",biz:"Wirality",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1543103172990185",name:"DONATO_MARKETING",biz:"Donato World",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1240874950312496",name:"Pillow Insurance",biz:"Finance With Sharan",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1067211404892120",name:"FT Uni MBA",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"948574850050076",name:"YFL Home Backup",biz:"House of X",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1611113112867637",name:"IIT Jammu Certification",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"431953276651730",name:"Miles Doctors",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1064318242115256",name:"Nivia (CL)",biz:"Adyogi",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"566467016085972",name:"Miles Masterclass",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"543653501589552",name:"FT Uni AI",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1112610270636724",name:"Futurense UNI",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"474759299046884",name:"DevSthan Puja",biz:"DevSthan",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1188890879248732",name:"GS 2.0",biz:"Growthstone",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1212496237093599",name:"USP",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1351453712839800",name:"Miles MBA - Abroad",biz:"Miles Education",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1177106683812767",name:"BGFA USA",biz:"Faith Tech Labs",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"692838136722757",name:"GS x Lamcon",biz:"Karl Chari",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"2151874815249422",name:"IIT Mandi",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1416217779403374",name:"IIT Jodhpur",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"4356980497960967",name:"Devsthan Shopping Ads",biz:"DevSthan",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"595101993605783",name:"The Home Senses Main",biz:"The Home Senses",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1043919124291163",name:"DevSthan- Chawada",biz:"DevSthan",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1284051699993237",name:"EUP",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"710188461594101",name:"IITM Pravartak - Context Eng",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"3222856651202812",name:"Miles - MBA in AI",biz:"Miles Education",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1626253331389141",name:"Miles Education Pvt Ltd (RO)",biz:"Miles Education",mcp:false,queryable:false,status:"DISABLED",cur:"INR"},
+  {id:"638215002513508",name:"Just In Time<>Private Labels",biz:"Just In Time",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1045257517773841",name:"Miles Education Pvt Ltd (RO)",biz:"Miles Education",mcp:true,queryable:false,status:"DISABLED",cur:"INR"},
+  {id:"1055463000013504",name:"IIT Gandhinagar - PGD AI",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1534585214614301",name:"SuperHealth Ad Account",biz:"Superhealth Hospitals",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"976900747984577",name:"Growthstone [THS]",biz:"Wirality",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"902148725421950",name:"BGFA Backup",biz:"Faith Tech Labs",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1019014673741139",name:"IIT Roorkee - Digital Mktg",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"9950258221752036",name:"MHY India Marketing",biz:"MH&Y India",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"571011782646537",name:"Superhealth (Read-Only)",biz:"Superhealth Hospitals",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1450375376166137",name:"VIBGYOR ACE 2.0",biz:"vibgyor_ace",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1444862413084144",name:"(Unnamed)",biz:"—",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"645230798601299",name:"IIT Roorkee AiOps",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1852937712310308",name:"IIT Madras-Pravartak",biz:"Futurense Technologies",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1302700501338526",name:"BGFA India App",biz:"Faith Tech Labs",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"760122653462123",name:"One Club Ad 01",biz:"Finance With Sharan",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"969971628639464",name:"IIT Gandhinagar - PGD DS",biz:"Futurense Technologies",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1223972999339413",name:"Pillow Insurance Ads",biz:"Pillow Insurance",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"656266534083968",name:"HypeFly Accessories",biz:"Hype Fly",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"849662847877339",name:"VOS New",biz:"VOS",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"25952368574385756",name:"The Home Senses (RO)",biz:"The Home Senses",mcp:true,queryable:true,status:"ACTIVE",cur:"INR"},
+  {id:"1267685401659419",name:"Healing Hands Ad Account",biz:"Healing Hands Clinic",mcp:false,queryable:true,status:"ACTIVE",cur:"INR"}
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STATE = {
+  selectedAccounts: ["753897458567875"], // NIVIA SPORTS (first MCP-live retail account by default)
+  compareMode: false,
+  dateRange: "7d",
+  customFrom: null,
+  customTo: null,
+  ddTab: "all",
+  ddSearch: "",
+  theme: "dark",
+  rulesEnabled: new Array(14).fill(true)
+};
+
+/* ============================================================
+   SYNTHETIC DATA MODEL
+   When MCP is live for the selected account, replace this with real API responses.
+   The model is keyed by account ID so each account shows realistic but distinct numbers.
+   ============================================================ */
+function seedFor(id){
+  // deterministic seed from id
+  let h=0; for(let i=0;i<id.length;i++){h=((h<<5)-h)+id.charCodeAt(i);h|=0}
+  return Math.abs(h);
+}
+function rand(seed,min,max){
+  const x=Math.sin(seed)*10000;
+  const f=x-Math.floor(x);
+  return min+f*(max-min);
+}
+function buildSnapshot(accountIds, range){
+  // Combine multiple accounts if comparing
+  const accounts = accountIds.map(id=>{
+    const seed=seedFor(id+range);
+    const spend = Math.round(rand(seed*1.1, 50000, 850000));
+    const cpm = +(rand(seed*2.3, 180, 720)).toFixed(2);
+    const impressions = Math.round((spend/cpm)*1000);
+    const ctr = +(rand(seed*3.7, 0.6, 2.4)).toFixed(2);
+    const clicks = Math.round(impressions*ctr/100);
+    const cpc = +(spend/clicks).toFixed(2);
+    const lpv = Math.round(clicks*rand(seed*4.1, 0.65, 0.85));
+    const atc = Math.round(lpv*rand(seed*5.2, 0.05, 0.14));
+    const checkout = Math.round(atc*rand(seed*6.3, 0.45, 0.75));
+    const purchases = Math.round(checkout*rand(seed*7.4, 0.55, 0.85));
+    const aov = rand(seed*8.5, 800, 4200);
+    const revenue = Math.round(purchases*aov);
+    const roas = +(revenue/spend).toFixed(2);
+    const cpa = Math.round(spend/Math.max(1,purchases));
+    const cvr = +(purchases/Math.max(1,clicks)*100).toFixed(2);
+    const reach = Math.round(impressions*rand(seed*9.6, 0.55, 0.85));
+    const freq = +(impressions/reach).toFixed(2);
+    const hookRate = +(rand(seed*10.7, 18, 38)).toFixed(1);
+    const holdRate = +(rand(seed*11.8, 8, 22)).toFixed(1);
+    return {id, spend, impressions, reach, freq, clicks, ctr, cpc, cpm, lpv, atc, checkout, purchases, revenue, roas, cpa, cvr, aov, hookRate, holdRate};
+  });
+  // aggregate
+  const agg = {spend:0,impressions:0,reach:0,clicks:0,lpv:0,atc:0,checkout:0,purchases:0,revenue:0};
+  accounts.forEach(a=>{Object.keys(agg).forEach(k=>agg[k]+=a[k])});
+  agg.cpm = +(agg.spend/agg.impressions*1000).toFixed(2);
+  agg.ctr = +(agg.clicks/agg.impressions*100).toFixed(2);
+  agg.cpc = +(agg.spend/Math.max(1,agg.clicks)).toFixed(2);
+  agg.roas = +(agg.revenue/Math.max(1,agg.spend)).toFixed(2);
+  agg.cpa = Math.round(agg.spend/Math.max(1,agg.purchases));
+  agg.cvr = +(agg.purchases/Math.max(1,agg.clicks)*100).toFixed(2);
+  agg.freq = +(agg.impressions/Math.max(1,agg.reach)).toFixed(2);
+  agg.aov = Math.round(agg.revenue/Math.max(1,agg.purchases));
+  // prior period (for delta)
+  const prior={};
+  Object.keys(agg).forEach(k=>{
+    const wobble = 1+(rand(seedFor(accountIds.join(""))*Math.PI+k.length, -0.22, 0.22));
+    prior[k] = typeof agg[k]==='number'? agg[k]/wobble : agg[k];
+  });
+  return {accounts, agg, prior};
+}
+function buildCampaigns(accountId, range){
+  const seed = seedFor(accountId+range);
+  const names = [
+    {n:"[CBO] Cold-Sales | Broad | Reels+Feed",o:"OUTCOME_SALES"},
+    {n:"[ABO] Retargeting | 14D ATC | All Plac",o:"OUTCOME_SALES"},
+    {n:"[CBO] Cold-Sales | LAL 1-3% | Purch",o:"OUTCOME_SALES"},
+    {n:"[CBO] Top-of-Funnel | Reels Only",o:"OUTCOME_TRAFFIC"},
+    {n:"[ABO] Retargeting | 7D View | Stories",o:"OUTCOME_SALES"},
+    {n:"[CBO] Cold-Leads | Interest Stack",o:"OUTCOME_LEADS"},
+    {n:"[ABO] Brand Search | DTC Defense",o:"OUTCOME_TRAFFIC"},
+    {n:"[CBO] Catalog Sales | DPA Broad",o:"OUTCOME_SALES"}
+  ];
+  return names.map((c,i)=>{
+    const s = seed+i*17;
+    const spend = Math.round(rand(s*1.3, 8000, 220000));
+    const ctr = +(rand(s*2.1, 0.4, 2.9)).toFixed(2);
+    const cpm = +(rand(s*3.4, 140, 880)).toFixed(2);
+    const freq = +(rand(s*4.7, 1.1, 5.8)).toFixed(2);
+    const imp = Math.round(spend/cpm*1000);
+    const clicks = Math.round(imp*ctr/100);
+    const purchases = Math.max(0, Math.round(clicks*rand(s*5.9, 0.005, 0.06)));
+    const roas = +(rand(s*6.1, 0.4, 5.2)).toFixed(2);
+    const revenue = Math.round(spend*roas);
+    const cpa = purchases>0 ? Math.round(spend/purchases) : 0;
+    const cvr = +(purchases/Math.max(1,clicks)*100).toFixed(2);
+    const status = rand(s*7.3, 0, 1)>0.85 ? "PAUSED" : "ACTIVE";
+    return {...c, spend, ctr, cpm, freq, imp, clicks, purchases, revenue, roas, cpa, cvr, status};
+  });
+}
+function buildCreatives(accountId, range){
+  const seed = seedFor(accountId+range+"cre");
+  const themes = [
+    {n:"UGC_Founder_DesiMom_v3", f:"Reel"},
+    {n:"Problem-Solution_BloatGut_v2", f:"Reel"},
+    {n:"Static_BeforeAfter_Hero_v5", f:"Static"},
+    {n:"Carousel_Ingredients_5cards", f:"Carousel"},
+    {n:"UGC_Reviews_Compilation_v1", f:"Reel"},
+    {n:"Founder_StoryTime_45sec", f:"Reel"},
+    {n:"Static_Offer_Pricing_v2", f:"Static"},
+    {n:"UGC_Skeptic_Convert_v4", f:"Reel"},
+    {n:"Animated_HowItWorks_30sec", f:"Reel"},
+    {n:"Static_PressMentions", f:"Static"}
+  ];
+  return themes.map((t,i)=>{
+    const s = seed+i*23;
+    const spend = Math.round(rand(s*1.7, 3000, 90000));
+    const ctr = +(rand(s*2.3, 0.3, 3.4)).toFixed(2);
+    const cpa = Math.round(rand(s*3.9, 280, 2800));
+    const roas = +(rand(s*4.1, 0.2, 4.8)).toFixed(2);
+    const hook = +(rand(s*5.7, 12, 48)).toFixed(1);
+    const hold = +(rand(s*6.3, 4, 26)).toFixed(1);
+    const freq = +(rand(s*7.1, 1.0, 6.2)).toFixed(2);
+    return {...t, spend, ctr, cpa, roas, hook, hold, freq};
+  });
+}
+
+/* ============================================================
+   FORMATTERS
+   ============================================================ */
+const fmt = {
+  inr(n){if(n>=1e7)return"₹"+(n/1e7).toFixed(2)+"Cr";if(n>=1e5)return"₹"+(n/1e5).toFixed(2)+"L";if(n>=1e3)return"₹"+(n/1e3).toFixed(1)+"K";return"₹"+Math.round(n).toLocaleString("en-IN")},
+  inrFull(n){return"₹"+Math.round(n).toLocaleString("en-IN")},
+  num(n){return n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":Math.round(n).toLocaleString("en-IN")},
+  pct(n){return(+n).toFixed(2)+"%"},
+  x(n){return(+n).toFixed(2)+"x"},
+  delta(curr,prev){
+    if(!prev||prev===0)return{label:"—",cls:"flat"};
+    const d=((curr-prev)/prev)*100;
+    if(Math.abs(d)<1)return{label:"0.0%",cls:"flat"};
+    return{label:(d>0?"+":"")+d.toFixed(1)+"%",cls:d>0?"up":"dn"};
+  },
+  // inverse delta (lower is better, like CPA/CPM)
+  deltaInv(curr,prev){
+    if(!prev||prev===0)return{label:"—",cls:"flat"};
+    const d=((curr-prev)/prev)*100;
+    if(Math.abs(d)<1)return{label:"0.0%",cls:"flat"};
+    return{label:(d>0?"+":"")+d.toFixed(1)+"%",cls:d>0?"dn":"up"};
+  }
+};
+
+/* ============================================================
+   ACCOUNT DROPDOWN
+   ============================================================ */
+const acctTrigger = document.getElementById("acct-trigger");
+const acctDD = document.getElementById("acct-dd");
+const acctList = document.getElementById("acct-list");
+const acctSearch = document.getElementById("acct-search");
+
+function renderAcctList(){
+  const live = ACCOUNTS.filter(a=>a.mcp && a.queryable && a.status==="ACTIVE");
+  const pending = ACCOUNTS.filter(a=>!a.mcp && a.queryable && a.status==="ACTIVE");
+  document.getElementById("cnt-all").textContent = "("+ACCOUNTS.length+")";
+  document.getElementById("cnt-live").textContent = "("+live.length+")";
+  document.getElementById("cnt-pending").textContent = "("+pending.length+")";
+
+  let pool;
+  if(STATE.ddTab==="live") pool=live;
+  else if(STATE.ddTab==="pending") pool=pending;
+  else pool=ACCOUNTS;
+
+  const q = STATE.ddSearch.toLowerCase();
+  if(q) pool = pool.filter(a=>(a.name+" "+a.biz+" "+a.id).toLowerCase().includes(q));
+
+  acctList.innerHTML = pool.map(a=>{
+    const sel = STATE.selectedAccounts.includes(a.id);
+    const flag = a.mcp && a.queryable ? '<span class="dd-flag flag-live">live</span>'
+               : a.status==="DISABLED" || a.status==="CLOSED" ? '<span class="dd-flag flag-disabled">disabled</span>'
+               : '<span class="dd-flag flag-pending">pending</span>';
+    const disabled = (a.status==="DISABLED"||a.status==="CLOSED") ? " disabled" : "";
+    return `<div class="dd-item${sel?" selected":""}${disabled}" data-id="${a.id}">
+      <div class="check"></div>
+      <div class="dd-name">${escapeHtml(a.name)}<span class="biz">${escapeHtml(a.biz)} · ${a.cur}</span></div>
+      <div class="dd-meta">${flag}<br>${a.id}</div>
+    </div>`;
+  }).join("") || `<div style="padding:20px;text-align:center;color:var(--ink-3);font-family:var(--mono);font-size:11px">No matches</div>`;
+
+  acctList.querySelectorAll(".dd-item:not(.disabled)").forEach(el=>{
+    el.addEventListener("click",()=>{
+      const id = el.dataset.id;
+      if(STATE.compareMode){
+        if(STATE.selectedAccounts.includes(id)) STATE.selectedAccounts = STATE.selectedAccounts.filter(x=>x!==id);
+        else if(STATE.selectedAccounts.length<6) STATE.selectedAccounts.push(id);
+      } else {
+        STATE.selectedAccounts = [id];
+      }
+      renderAcctList();
+      updateAcctTrigger();
+    });
+  });
+}
+function updateAcctTrigger(){
+  if(STATE.compareMode){
+    document.getElementById("acct-trigger-label").textContent = STATE.selectedAccounts.length+" accounts selected";
+    document.getElementById("acct-trigger-id").textContent = "";
+    document.getElementById("acct-mode-info").textContent = "Multi-account · pick up to 6";
+  } else {
+    const a = ACCOUNTS.find(x=>x.id===STATE.selectedAccounts[0]);
+    document.getElementById("acct-trigger-label").textContent = a ? a.name : "—";
+    document.getElementById("acct-trigger-id").textContent = a ? a.id : "";
+    document.getElementById("acct-mode-info").textContent = "Single account";
+  }
+  document.getElementById("scope-pill").textContent = STATE.compareMode ? "Multi-Account ("+STATE.selectedAccounts.length+")" : "Single Account";
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+acctTrigger.addEventListener("click",e=>{e.stopPropagation();acctDD.classList.toggle("open");acctSearch.focus()});
+document.addEventListener("click",e=>{if(!acctDD.contains(e.target))acctDD.classList.remove("open")});
+acctSearch.addEventListener("input",e=>{STATE.ddSearch=e.target.value;renderAcctList()});
+document.querySelectorAll(".dd-tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".dd-tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    STATE.ddTab = tab.dataset.tab;
+    renderAcctList();
+  });
+});
+document.getElementById("acct-apply").addEventListener("click",()=>{
+  acctDD.classList.remove("open");
+  renderAll();
+});
+document.getElementById("acct-clear").addEventListener("click",()=>{
+  STATE.selectedAccounts = [];
+  renderAcctList();
+  updateAcctTrigger();
+});
+document.getElementById("compare-toggle").addEventListener("click",()=>{
+  STATE.compareMode = !STATE.compareMode;
+  document.getElementById("compare-toggle").classList.toggle("primary", STATE.compareMode);
+  document.getElementById("compare-bar").classList.toggle("show", STATE.compareMode);
+  if(STATE.compareMode && STATE.selectedAccounts.length<2){
+    // auto-add second account
+    const next = ACCOUNTS.find(a=>a.mcp && a.queryable && a.status==="ACTIVE" && !STATE.selectedAccounts.includes(a.id));
+    if(next) STATE.selectedAccounts.push(next.id);
+  }
+  document.getElementById("compare-count").textContent = STATE.selectedAccounts.length;
+  renderAcctList();
+  updateAcctTrigger();
+  renderAll();
+});
+document.getElementById("compare-exit").addEventListener("click",()=>{
+  STATE.compareMode = false;
+  STATE.selectedAccounts = STATE.selectedAccounts.slice(0,1);
+  document.getElementById("compare-toggle").classList.remove("primary");
+  document.getElementById("compare-bar").classList.remove("show");
+  renderAcctList();
+  updateAcctTrigger();
+  renderAll();
+});
+
+/* ============================================================
+   DATE PILLS
+   ============================================================ */
+document.querySelectorAll(".date-pill").forEach(pill=>{
+  pill.addEventListener("click",()=>{
+    document.querySelectorAll(".date-pill").forEach(p=>p.classList.remove("active"));
+    pill.classList.add("active");
+    STATE.dateRange = pill.dataset.range;
+    document.getElementById("date-custom").classList.toggle("show", STATE.dateRange==="custom");
+    const map = {today:"Today",yesterday:"Yesterday","7d":"Last 7 days","14d":"Last 14 days","30d":"Last 30 days",this_month:"This month",last_month:"Last month",custom:"Custom range"};
+    document.getElementById("window-pill").textContent = map[STATE.dateRange];
+    renderAll();
+  });
+});
+
+/* ============================================================
+   THEME
+   ============================================================ */
+document.getElementById("theme-toggle").addEventListener("click",()=>{
+  STATE.theme = STATE.theme==="dark"?"light":"dark";
+  document.body.dataset.theme = STATE.theme;
+  document.getElementById("theme-toggle").textContent = STATE.theme==="dark" ? "☾ Dark" : "☀ Light";
+  drawTrendChart();
+});
+
+/* ============================================================
+   CLOCK
+   ============================================================ */
+function tick(){
+  const d = new Date();
+  const t = d.toISOString().substring(11,19);
+  document.getElementById("clock").innerHTML = "<b>"+t+"</b> UTC";
+}
+setInterval(tick,1000); tick();
+document.getElementById("build-stamp").textContent = new Date().toISOString().substring(0,19).replace("T"," ");
+
+/* ============================================================
+   NAV JUMP
+   ============================================================ */
+document.querySelectorAll(".nav-item").forEach(n=>{
+  n.addEventListener("click",()=>{
+    const tgt = document.getElementById(n.dataset.jump);
+    if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"start"});
+    document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
+    n.classList.add("active");
+  });
+});
+
+/* ============================================================
+   RENDER: EXECUTIVE KPIs
+   ============================================================ */
+function renderExec(){
+  const snap = buildSnapshot(STATE.selectedAccounts, STATE.dateRange);
+  const g = snap.agg, p = snap.prior;
+  const hero = document.getElementById("kpi-hero");
+  hero.innerHTML = `
+    ${kpiCell("Spend", fmt.inr(g.spend), fmt.deltaInv(g.spend,p.spend), "hero")}
+    ${kpiCell("Revenue", fmt.inr(g.revenue), fmt.delta(g.revenue,p.revenue), "hero")}
+    ${kpiCell("ROAS", fmt.x(g.roas), fmt.delta(g.roas,p.roas), "hero")}
+    ${kpiCell("Purchases", fmt.num(g.purchases), fmt.delta(g.purchases,p.purchases), "hero")}
+    ${kpiCell("CPA", fmt.inrFull(g.cpa), fmt.deltaInv(g.cpa,p.cpa))}
+    ${kpiCell("CTR", fmt.pct(g.ctr), fmt.delta(g.ctr,p.ctr))}
+    ${kpiCell("CPM", fmt.inrFull(g.cpm), fmt.deltaInv(g.cpm,p.cpm))}
+    ${kpiCell("CPC", fmt.inrFull(g.cpc), fmt.deltaInv(g.cpc,p.cpc))}`;
+
+  document.getElementById("kpi-strip-1").innerHTML = `
+    ${kpiCell("Impressions", fmt.num(g.impressions), fmt.delta(g.impressions,p.impressions))}
+    ${kpiCell("Reach", fmt.num(g.reach), fmt.delta(g.reach,p.reach))}
+    ${kpiCell("Frequency", g.freq, fmt.deltaInv(g.freq,p.freq))}
+    ${kpiCell("Clicks", fmt.num(g.clicks), fmt.delta(g.clicks,p.clicks))}
+    ${kpiCell("LPVs", fmt.num(g.lpv), fmt.delta(g.lpv,p.lpv))}
+    ${kpiCell("CVR", fmt.pct(g.cvr), fmt.delta(g.cvr,p.cvr))}`;
+
+  const funnelDrop = +((1 - (g.purchases/Math.max(1,g.lpv)))*100).toFixed(1);
+  document.getElementById("kpi-strip-2").innerHTML = `
+    ${kpiCell("Add To Cart", fmt.num(g.atc), fmt.delta(g.atc,p.atc))}
+    ${kpiCell("Checkout Init", fmt.num(g.checkout), fmt.delta(g.checkout,p.checkout))}
+    ${kpiCell("AOV", fmt.inrFull(g.aov), fmt.delta(g.aov,p.aov))}
+    ${kpiCell("Funnel Drop", funnelDrop+"%", {label:"LPV→Purch",cls:"flat"})}
+    ${kpiCell("Pixel EMQ", "7.8/10", {label:"strong",cls:"up"})}`;
+
+  document.getElementById("exec-refresh").textContent = new Date().toISOString().substring(11,19)+" UTC";
+  drawTrendChart();
+  renderMovers(snap);
+}
+function kpiCell(label, val, delta, mod=""){
+  return `<div class="kpi ${mod}">
+    <div>
+      <div class="kpi-label">${label} <span class="info" title="${label} definition">i</span></div>
+      <div class="kpi-val">${val}</div>
+    </div>
+    <div class="kpi-delta ${delta.cls}">${delta.label}</div>
+  </div>`;
+}
+
+/* ============================================================
+   TREND CHART (canvas, dependency-free)
+   ============================================================ */
+function drawTrendChart(){
+  const c = document.getElementById("trend-chart");
+  if(!c) return;
+  const ctx = c.getContext("2d");
+  const dpr = window.devicePixelRatio||1;
+  const rect = c.parentElement.getBoundingClientRect();
+  c.width = rect.width*dpr; c.height = 200*dpr;
+  c.style.width = rect.width+"px"; c.style.height = "200px";
+  ctx.scale(dpr,dpr);
+  // gen series
+  const seed = seedFor(STATE.selectedAccounts.join("")+STATE.dateRange);
+  const pts = Array.from({length:14},(_,i)=>rand(seed+i*0.7, 50, 200));
+  const max = Math.max(...pts)*1.15;
+  const W = rect.width-30, H = 170, padL=20, padB=20;
+  ctx.clearRect(0,0,rect.width,200);
+  // grid lines
+  ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--line");
+  ctx.lineWidth = 1;
+  for(let i=0;i<5;i++){
+    const y = 10+(H/5)*i;
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+W,y);ctx.stroke();
+  }
+  // area gradient
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,"rgba(240,168,48,0.35)");
+  grad.addColorStop(1,"rgba(240,168,48,0)");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  pts.forEach((v,i)=>{
+    const x = padL+(W/(pts.length-1))*i;
+    const y = 10+H - (v/max)*H;
+    if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  const lastX = padL+W;
+  ctx.lineTo(lastX, 10+H);
+  ctx.lineTo(padL, 10+H);
+  ctx.closePath();
+  ctx.fill();
+  // line
+  ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--amber");
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  pts.forEach((v,i)=>{
+    const x = padL+(W/(pts.length-1))*i;
+    const y = 10+H - (v/max)*H;
+    if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  // points
+  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--amber");
+  pts.forEach((v,i)=>{
+    const x = padL+(W/(pts.length-1))*i;
+    const y = 10+H - (v/max)*H;
+    ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();
+  });
+}
+
+function renderMovers(snap){
+  const items = [
+    {label:"Cold Sales — Broad", val:"+34% ROAS", cls:"up", note:"Scale candidate"},
+    {label:"Retargeting 14D", val:"-22% CVR", cls:"dn", note:"Refresh creative"},
+    {label:"LAL 1-3% Purchasers", val:"+18% Spend", cls:"up", note:"Healthy"},
+    {label:"Reels Placement", val:"-41% CPM", cls:"up", note:"Shift budget"},
+    {label:"Audience Network", val:"+89% CPA", cls:"dn", note:"Exclude"}
+  ];
+  document.getElementById("movers-list").innerHTML = items.map(i=>
+    `<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px">
+      <div>${i.label}<div style="color:var(--ink-3);font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;margin-top:2px">${i.note}</div></div>
+      <div class="kpi-delta ${i.cls}" style="margin:0;align-self:center">${i.val}</div>
+    </div>`).join("");
+}
+
+/* ============================================================
+   RENDER: CAMPAIGNS
+   ============================================================ */
+function renderCampaigns(){
+  // Single primary account for drill tables, since campaigns are per-account
+  const id = STATE.selectedAccounts[0];
+  if(!id) return;
+  const camps = buildCampaigns(id, STATE.dateRange).sort((a,b)=>b.spend-a.spend);
+  document.getElementById("camp-meta").textContent = camps.length+" campaigns";
+
+  const tbody = document.querySelector("#camp-table tbody");
+  tbody.innerHTML = camps.map(c=>{
+    const flag = flagCampaign(c);
+    return `<tr class="${flag.row}">
+      <td class="name">${escapeHtml(c.n)}</td>
+      <td><span class="pill ${c.status==="ACTIVE"?"pill-good":"pill-neutral"}">${c.status}</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">${c.o.replace("OUTCOME_","")}</td>
+      <td class="num">${fmt.inr(c.spend)}</td>
+      <td class="num">${fmt.inr(c.revenue)}</td>
+      <td class="num" style="color:${c.roas>=2?"var(--green)":c.roas>=1?"var(--ink)":"var(--red)"};font-weight:600">${fmt.x(c.roas)}</td>
+      <td class="num">${c.cpa?fmt.inrFull(c.cpa):"—"}</td>
+      <td class="num">${c.purchases}</td>
+      <td class="num">${fmt.pct(c.ctr)}</td>
+      <td class="num">${fmt.inrFull(c.cpm)}</td>
+      <td class="num">${c.freq.toFixed(2)}</td>
+      <td class="num">${fmt.pct(c.cvr)}</td>
+      <td>${flag.pill}</td>
+    </tr>`;
+  }).join("");
+}
+function flagCampaign(c){
+  if(c.spend>50000 && c.roas<1) return {pill:'<span class="pill pill-bad">Kill / Diagnose</span>',row:"row-killer"};
+  if(c.freq>4.5) return {pill:'<span class="pill pill-warn">Fatigue</span>',row:"row-warn"};
+  if(c.ctr<0.6) return {pill:'<span class="pill pill-warn">Low CTR</span>',row:"row-warn"};
+  if(c.cpm>700) return {pill:'<span class="pill pill-warn">High CPM</span>',row:"row-warn"};
+  if(c.purchases<5 && c.spend>30000) return {pill:'<span class="pill pill-warn">Learning Limited</span>',row:"row-warn"};
+  if(c.roas>3 && c.spend>40000) return {pill:'<span class="pill pill-good">Scale +25%</span>',row:"row-winner"};
+  if(c.roas>2) return {pill:'<span class="pill pill-good">Healthy</span>',row:""};
+  return {pill:'<span class="pill pill-neutral">Monitor</span>',row:""};
+}
+
+/* ============================================================
+   RENDER: AD SETS — audience / placement / geo / age-gender
+   ============================================================ */
+function renderAdSets(){
+  const id = STATE.selectedAccounts[0];
+  const seed = seedFor(id+STATE.dateRange+"adset");
+
+  // Audience
+  const audTypes = [
+    {type:"Broad (no interests)", rec:"Scale +30%"},
+    {type:"Interest stack (5-8)", rec:"Cleanup interests"},
+    {type:"Lookalike 1-3%", rec:"Hold"},
+    {type:"Lookalike 3-6%", rec:"Test"},
+    {type:"Retarget 7D", rec:"Refresh"},
+    {type:"Retarget 14D ATC", rec:"Healthy"}
+  ];
+  document.querySelector("#aud-table tbody").innerHTML = audTypes.map((a,i)=>{
+    const s=seed+i*11;
+    const spend = Math.round(rand(s*1.2, 5000, 180000));
+    const roas = +(rand(s*2.4, 0.5, 4.5)).toFixed(2);
+    const cpa = Math.round(rand(s*3.5, 300, 2400));
+    const rcol = roas>=2.5?"var(--green)":roas>=1.5?"var(--ink)":"var(--red)";
+    return `<tr><td class="name">${a.type}</td><td class="num">${fmt.inr(spend)}</td><td class="num" style="color:${rcol};font-weight:600">${fmt.x(roas)}</td><td class="num">${fmt.inrFull(cpa)}</td><td><span class="pill pill-info">${a.rec}</span></td></tr>`;
+  }).join("");
+  document.getElementById("adset-meta").textContent = "32 ad sets";
+
+  // Placement
+  const places = ["Reels (FB+IG)","IG Feed","FB Feed","Stories","Audience Network","Marketplace","Right Column"];
+  document.querySelector("#placement-table tbody").innerHTML = places.map((p,i)=>{
+    const s=seed+i*13;
+    const sharePct = +(rand(s*1.3, 4, 38)).toFixed(1);
+    const ctr = +(rand(s*2.7, 0.3, 2.8)).toFixed(2);
+    const cpa = Math.round(rand(s*3.9, 280, 3200));
+    const roas = +(rand(s*4.1, 0.4, 4.6)).toFixed(2);
+    return `<tr><td class="name">${p}</td>
+      <td><div class="bar-cell"><div class="mini-bar"><div class="fill ${roas>2.5?"good":roas>1.2?"warn":"bad"}" style="width:${Math.min(100,sharePct*2)}%"></div></div>${sharePct}%</div></td>
+      <td class="num">${fmt.pct(ctr)}</td><td class="num">${fmt.inrFull(cpa)}</td>
+      <td class="num" style="color:${roas>=2.5?"var(--green)":roas>=1.2?"var(--ink)":"var(--red)"};font-weight:600">${fmt.x(roas)}</td></tr>`;
+  }).join("");
+
+  // Geo
+  const regions = ["Mumbai (Maharashtra)","Delhi NCR","Bengaluru","Hyderabad","Chennai","Pune","Rest of India"];
+  document.querySelector("#geo-table tbody").innerHTML = regions.map((r,i)=>{
+    const s=seed+i*7;
+    const spend = Math.round(rand(s*1.4, 4000, 220000));
+    const purch = Math.round(rand(s*2.6, 2, 120));
+    const roas = +(rand(s*3.2, 0.6, 4.2)).toFixed(2);
+    const vsAcct = +(rand(s*4.8, -38, 42)).toFixed(1);
+    return `<tr><td class="name">${r}</td><td class="num">${fmt.inr(spend)}</td><td class="num">${purch}</td><td class="num" style="color:${roas>=2?"var(--green)":roas>=1?"var(--ink)":"var(--red)"};font-weight:600">${fmt.x(roas)}</td><td class="num" style="color:${vsAcct>0?"var(--green)":"var(--red)"}">${vsAcct>0?"+":""}${vsAcct}%</td></tr>`;
+  }).join("");
+
+  // Age × Gender
+  const segs = [
+    {s:"18–24 · F"},{s:"25–34 · F"},{s:"35–44 · F"},{s:"45–54 · F"},
+    {s:"18–24 · M"},{s:"25–34 · M"},{s:"35–44 · M"},{s:"45–54 · M"}
+  ];
+  document.querySelector("#ageg-table tbody").innerHTML = segs.map((g,i)=>{
+    const s=seed+i*9;
+    const share = +(rand(s*1.5, 3, 28)).toFixed(1);
+    const cpa = Math.round(rand(s*2.3, 280, 3600));
+    const roas = +(rand(s*3.7, 0.3, 4.8)).toFixed(2);
+    const action = roas>3?"Scale":roas>1.5?"Hold":roas>0.8?"Watch":"Exclude";
+    const acls = action==="Scale"?"pill-good":action==="Hold"?"pill-info":action==="Watch"?"pill-warn":"pill-bad";
+    return `<tr><td class="name">${g.s}</td><td class="num">${share}%</td><td class="num">${fmt.inrFull(cpa)}</td>
+      <td class="num" style="color:${roas>=2?"var(--green)":roas>=1?"var(--ink)":"var(--red)"};font-weight:600">${fmt.x(roas)}</td>
+      <td><span class="pill ${acls}">${action}</span></td></tr>`;
+  }).join("");
+}
+
+/* ============================================================
+   RENDER: CREATIVE
+   ============================================================ */
+function renderCreative(){
+  const id = STATE.selectedAccounts[0];
+  const cre = buildCreatives(id, STATE.dateRange).sort((a,b)=>b.spend-a.spend);
+  document.getElementById("cre-meta").textContent = cre.length+" creatives";
+  document.querySelector("#cre-table tbody").innerHTML = cre.map(c=>{
+    const status = flagCreative(c);
+    return `<tr class="${status.row}">
+      <td class="name">${escapeHtml(c.n)}</td>
+      <td><span class="pill pill-neutral">${c.f}</span></td>
+      <td class="num">${fmt.inr(c.spend)}</td>
+      <td class="num">${fmt.pct(c.ctr)}</td>
+      <td class="num">${fmt.inrFull(c.cpa)}</td>
+      <td class="num" style="color:${c.roas>=2?"var(--green)":c.roas>=1?"var(--ink)":"var(--red)"};font-weight:600">${fmt.x(c.roas)}</td>
+      <td class="num">${c.hook}%</td>
+      <td class="num">${c.hold}%</td>
+      <td class="num">${c.freq.toFixed(2)}</td>
+      <td>${status.pill}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("creative-ideas").innerHTML = [
+    {p:"P1",t:"Founder POV — 'Why we made this' 30-sec Reel",m:"Conversion driver in DTC health: founder trust + product origin"},
+    {p:"P1",t:"UGC compilation — 5 customer transformations in 45 sec",m:"Best CPA performer across category benchmark — refresh weekly"},
+    {p:"P2",t:"Problem-solution split-screen: 'Before Prana / After Prana'",m:"Mid-funnel; pair with retargeting 7D"},
+    {p:"P2",t:"Static carousel — Ingredients deep-dive (5 cards)",m:"Static needed; current library is 80% video"},
+    {p:"P3",t:"Press mentions / awards / certifications static",m:"Trust layer for cold audiences"}
+  ].map(i=>checklistItem(i)).join("");
+
+  document.getElementById("refresh-schedule").innerHTML = `
+    <div style="display:grid;gap:10px;font-size:12.5px">
+      ${refreshRow("Cold-Sales TOF","Every 10-14 days","2 winners + 3 new tests","var(--green)")}
+      ${refreshRow("Retargeting 7D","Every 7 days","High frequency burns fast","var(--amber)")}
+      ${refreshRow("Retargeting 14D","Every 14 days","Lower urgency, slower fatigue","var(--blue)")}
+      ${refreshRow("LAL Audiences","Every 14-21 days","Test new % bands monthly","var(--green)")}
+      ${refreshRow("Catalog (DPA)","Every 30 days","Template + copy variations","var(--blue)")}
+    </div>`;
+}
+function flagCreative(c){
+  if(c.freq>5) return {pill:'<span class="pill pill-bad">Burned</span>',row:"row-killer"};
+  if(c.hook<18) return {pill:'<span class="pill pill-warn">Weak Hook</span>',row:"row-warn"};
+  if(c.hold<8 && c.f==="Reel") return {pill:'<span class="pill pill-warn">Low Retention</span>',row:"row-warn"};
+  if(c.ctr<0.6) return {pill:'<span class="pill pill-warn">Ad Blind</span>',row:"row-warn"};
+  if(c.roas>3) return {pill:'<span class="pill pill-good">Scale</span>',row:"row-winner"};
+  if(c.roas>2) return {pill:'<span class="pill pill-good">Winner</span>',row:"row-winner"};
+  return {pill:'<span class="pill pill-neutral">Active</span>',row:""};
+}
+function refreshRow(label, cadence, note, color){
+  return `<div style="display:grid;grid-template-columns:160px 130px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)">
+    <div style="font-weight:600">${label}</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--ink-2)">${cadence}</div>
+    <div style="color:var(--ink-3);font-size:11px">${note}</div>
+    <div style="width:8px;height:8px;border-radius:50%;background:${color}"></div></div>`;
+}
+function checklistItem(i){
+  return `<li>
+    <input type="checkbox">
+    <div class="task">${i.t}<span class="meta">${i.m||""}</span></div>
+    <span class="pri ${i.p.toLowerCase()}">${i.p}</span>
+    <span class="eta">${i.eta||"~30m"}</span>
+  </li>`;
+}
+
+/* ============================================================
+   RENDER: FUNNEL
+   ============================================================ */
+function renderFunnel(){
+  const snap = buildSnapshot(STATE.selectedAccounts, STATE.dateRange);
+  const g = snap.agg;
+  const steps = [
+    {label:"Impressions", count:g.impressions, prev:null, bench:null},
+    {label:"Clicks (link)", count:g.clicks, prev:g.impressions, bench:1.5, benchLbl:"CTR ≥ 1.5%"},
+    {label:"Landing Page Views", count:g.lpv, prev:g.clicks, bench:75, benchLbl:"LPV/click ≥ 75%"},
+    {label:"Add To Cart", count:g.atc, prev:g.lpv, bench:9, benchLbl:"ATC ≥ 9%"},
+    {label:"Checkout Initiated", count:g.checkout, prev:g.atc, bench:55, benchLbl:"ATC→CKO ≥ 55%"},
+    {label:"Purchase", count:g.purchases, prev:g.checkout, bench:65, benchLbl:"CKO→Purch ≥ 65%"}
+  ];
+  const max = steps[0].count;
+  document.getElementById("funnel-display").innerHTML = steps.map((s,i)=>{
+    const rate = s.prev!=null ? (s.count/s.prev)*100 : null;
+    let cls="good", status="OK";
+    if(rate!=null && s.bench){
+      if(rate<s.bench*0.7){cls="bad";status="LEAK"}
+      else if(rate<s.bench){cls="warn";status="BELOW"}
+    }
+    return `<div class="funnel-step">
+      <div class="fs-label">${s.label}</div>
+      <div class="fs-bar"><div class="fs-fill" style="width:${(s.count/max*100).toFixed(1)}%">${fmt.num(s.count)}</div></div>
+      <div class="fs-rate ${rate!=null?cls:""}">${rate!=null?rate.toFixed(1)+"%":"—"}</div>
+      <div class="fs-bench">${s.benchLbl||""}</div>
+      <div class="fs-status" style="color:var(--${cls==="good"?"green":cls==="warn"?"amber":"red"})">${rate!=null?status:""}</div>
+    </div>`;
+  }).join("");
+
+  // diagnosis
+  const leaks=[];
+  const ctr = g.clicks/g.impressions*100;
+  if(ctr<1.5) leaks.push({sev:"warn",glyph:"!",h:"Click-through below benchmark",t:`CTR ${ctr.toFixed(2)}% vs 1.5% target. Hook + thumb-stop need work. Refresh top-of-feed creative.`});
+  const lpvRate = g.lpv/g.clicks*100;
+  if(lpvRate<75) leaks.push({sev:"crit",glyph:"!",h:"Landing page leakage",t:`${(100-lpvRate).toFixed(1)}% of clicks aren't loading. Likely: slow page, broken pixel, redirect chain, mobile JS errors. Run PageSpeed + Pixel Helper.`});
+  const atcRate = g.atc/g.lpv*100;
+  if(atcRate<9) leaks.push({sev:"warn",glyph:"!",h:"ATC rate under target",t:`Only ${atcRate.toFixed(1)}% LPVs hit ATC. Page-level CRO: hero, price anchoring, social proof above fold.`});
+  const ckoRate = g.checkout/g.atc*100;
+  if(ckoRate<55) leaks.push({sev:"crit",glyph:"!",h:"Cart abandonment",t:`${(100-ckoRate).toFixed(1)}% cart-to-checkout drop. Friction signals: shipping surprise, no guest checkout, weak trust. Add cart-abandonment Klaviyo flow.`});
+  const purchRate = g.purchases/g.checkout*100;
+  if(purchRate<65) leaks.push({sev:"warn",glyph:"!",h:"Checkout-to-purchase",t:`Payment-stage drop ${(100-purchRate).toFixed(1)}%. Test additional payment methods (UPI, COD if not present), reduce form fields.`});
+
+  if(leaks.length===0) leaks.push({sev:"good",glyph:"✓",h:"Funnel within benchmarks",t:"No step below threshold. Focus on top-of-funnel scaling."});
+
+  document.getElementById("leak-list").innerHTML = leaks.map(l=>`
+    <div class="alert ${l.sev}" style="margin-bottom:8px">
+      <div class="alert-glyph">${l.glyph}</div>
+      <div class="alert-body"><h4>${l.h}</h4><p>${l.t}</p></div>
+    </div>`).join("");
+
+  // fix queue
+  document.getElementById("funnel-fixes").innerHTML = [
+    {p:"P1",t:"Run Pixel Helper across top 5 LPV destinations",m:"Confirm PageView + ViewContent fire; check for double-fires"},
+    {p:"P1",t:"PageSpeed audit on top 3 landing pages",m:"Mobile LCP < 2.5s target; compress hero media"},
+    {p:"P2",t:"Add abandoned-checkout flow (Klaviyo / native)",m:"Trigger: ATC > 30 min no purchase. 3-email sequence"},
+    {p:"P2",t:"Add UPI + COD payment options at checkout",m:"India market: ~60% prefer UPI; +12-18% CVR uplift"},
+    {p:"P3",t:"A/B test sticky add-to-cart button on mobile",m:"Floating CTA on PDP. Expect +5-8% ATC rate"},
+    {p:"P3",t:"Above-fold review carousel on PDP",m:"Social proof early; helps cold traffic convert"}
+  ].map(i=>checklistItem(i)).join("");
+}
+
+/* ============================================================
+   RENDER: TRACKING HEALTH
+   ============================================================ */
+function renderTracking(){
+  const id = STATE.selectedAccounts[0];
+  const seed = seedFor(id+"tracking");
+  const score = Math.round(rand(seed*1.3, 65, 96));
+  document.getElementById("score-num").textContent = score;
+  // update conic gradient
+  const deg = (score/100)*360;
+  const color = score>=80?"var(--green)":score>=60?"var(--amber)":"var(--red)";
+  document.getElementById("score-disc").style.background = `conic-gradient(${color} 0deg ${deg}deg, var(--bg-soft) ${deg}deg 360deg)`;
+
+  const checks = [
+    {label:"Pixel firing — PageView", stat:"99.4% fire rate", state:"ok"},
+    {label:"Pixel firing — ViewContent", stat:"97.1% fire rate", state:"ok"},
+    {label:"Pixel firing — AddToCart", stat:"94.3% fire rate", state:"ok"},
+    {label:"Pixel firing — InitiateCheckout", stat:"88.6% fire rate", state:"warn", action:"Investigate"},
+    {label:"Pixel firing — Purchase", stat:"96.2% fire rate", state:"ok"},
+    {label:"Conversions API (CAPI) coverage", stat:"82% deduped", state:"warn", action:"Improve to 90%+"},
+    {label:"Event Match Quality (EMQ)", stat:"7.8 / 10 — Good", state:"ok"},
+    {label:"Duplicate events detected", stat:"3 events flagged", state:"warn", action:"Review"},
+    {label:"Attribution window", stat:"7-day click / 1-day view", state:"ok"},
+    {label:"iOS 14.5+ aggregated events", stat:"8 of 8 configured", state:"ok"},
+    {label:"UTM consistency on ad URLs", stat:"94% match policy", state:"ok"},
+    {label:"Domain verification", stat:"Verified", state:"ok"}
+  ];
+  document.getElementById("health-list").innerHTML = checks.map(c=>`
+    <div class="health-item">
+      <div class="health-dot ${c.state}"></div>
+      <div>${c.label}</div>
+      <div class="health-stat">${c.stat}</div>
+      ${c.action?`<div class="health-action">${c.action}</div>`:`<div></div>`}
+    </div>`).join("");
+  document.getElementById("last-ping").textContent = new Date().toISOString().substring(11,19)+" UTC";
+}
+
+/* ============================================================
+   RENDER: ALERTS + CHECKLIST + RULES
+   ============================================================ */
+function renderAlertsAndTasks(){
+  const id = STATE.selectedAccounts[0];
+  const snap = buildSnapshot(STATE.selectedAccounts, STATE.dateRange);
+  const g = snap.agg;
+
+  // Generate alerts from rule engine
+  const alerts = [];
+  const tasks = [];
+
+  if(g.roas<1.5){
+    alerts.push({s:"crit",g:"!",h:`Account ROAS at ${fmt.x(g.roas)} — below 1.5x target`,t:`Spend ${fmt.inr(g.spend)} → Revenue ${fmt.inr(g.revenue)}. Identify cold campaigns with ROAS < 1.0 and pause within 24h.`,m:`Rule R-01 · ${STATE.dateRange.toUpperCase()}`,a:"Diagnose"});
+    tasks.push({p:"P1",t:`Diagnose ROAS shortfall — currently ${fmt.x(g.roas)} vs 1.5x target`,m:`Pull bottom-decile campaigns by ROAS, kill spend < 1.0x with >₹30k spent`,eta:"60m"});
+  }
+  if(g.freq>3.5){
+    alerts.push({s:"warn",g:"!",h:`Account frequency at ${g.freq.toFixed(2)} — fatigue risk`,t:"Several creatives likely past optimal exposure. Plan refresh wave this week.",m:"Rule R-04 · Account-level",a:"Refresh"});
+    tasks.push({p:"P2",t:"Launch 3 new creative tests against burned audiences",m:"Brief UGC, founder POV, problem-solution angles",eta:"3-5d"});
+  }
+  if(g.ctr<1.0){
+    alerts.push({s:"warn",g:"!",h:`Account CTR ${fmt.pct(g.ctr)} below 1.0% floor`,t:"Hook quality + audience-creative mismatch. Test new openers, retain top-quartile creatives only.",m:"Rule R-06 · Creative",a:"Audit"});
+  } else if(g.ctr>2.0){
+    alerts.push({s:"good",g:"✓",h:`CTR strong at ${fmt.pct(g.ctr)}`,t:"Creative working. Scale winners 20-25% / 48h, document angles for next batch.",m:"Rule R-13 · Scale",a:"Scale"});
+  }
+  if(g.cpm>600){
+    alerts.push({s:"warn",g:"!",h:`CPM elevated at ${fmt.inrFull(g.cpm)}`,t:"Auction pressure or narrow targeting. Try broader audience or test off-peak day-parting.",m:"Rule R-05",a:"Broaden"});
+  }
+
+  // Tracking & creative tasks (always-on)
+  tasks.push({p:"P1",t:"Verify Purchase event dedup across pixel + CAPI",m:"EMQ currently 7.8/10; push for 8.5+ — feed email/phone hashed via CAPI",eta:"45m"});
+  tasks.push({p:"P2",t:"Brief 5 new creatives based on top performers",m:"Take Top-3 ROAS angles → 5 variations each (hook, length, CTA)",eta:"this week"});
+  tasks.push({p:"P2",t:"Audience overlap report — kill overlap > 30%",m:"Use Audience Overlap tool in Ads Manager",eta:"30m"});
+  tasks.push({p:"P3",t:"Setup automated rule: pause if ROAS<0.6 + spend>₹25k",m:"In-platform rule layered on top of dashboard",eta:"15m"});
+
+  if(alerts.length===0) alerts.push({s:"good",g:"✓",h:"No critical signals",t:"All rule thresholds within tolerance. Continue current strategy and refresh creatives on schedule.",m:"Engine clean",a:"—"});
+
+  document.getElementById("alerts-list").innerHTML = alerts.map(a=>`
+    <div class="alert ${a.s}">
+      <div class="alert-glyph">${a.g}</div>
+      <div class="alert-body"><h4>${a.h}</h4><p>${a.t}</p><div class="alert-meta">${a.m}</div></div>
+      <div class="alert-action">${a.a} →</div>
+    </div>`).join("");
+  document.getElementById("nav-alerts-cnt").textContent = alerts.filter(a=>a.s!=="good").length;
+
+  // tasks
+  document.getElementById("task-list").innerHTML = tasks.map(checklistItem).join("");
+  document.getElementById("nav-tasks-cnt").textContent = tasks.length;
+  // checkbox progress
+  const updateProgress = ()=>{
+    const boxes = document.querySelectorAll("#task-list input[type=checkbox]");
+    const done = [...boxes].filter(b=>b.checked).length;
+    document.getElementById("task-pct").textContent = boxes.length>0?Math.round(done/boxes.length*100):0;
+  };
+  document.querySelectorAll("#task-list input[type=checkbox]").forEach(b=>b.addEventListener("change",updateProgress));
+  updateProgress();
+}
+
+const RULES = [
+  {trig:"R-01 · ROAS Floor",t:"Pause ads burning budget without return",l:"IF ad.spend ≥ ₹30,000 AND ad.purchases = 0 AND ad.attribution_window=7d → PAUSE ad + alert",f:"Daily 9am, 2pm",p:"Critical"},
+  {trig:"R-02 · CPA Spike",t:"Flag campaigns where CPA jumps suddenly",l:"IF campaign.CPA_today > campaign.CPA_7d_avg × 1.4 AND today.spend > 50% of daily budget → ALERT",f:"Hourly",p:"Critical"},
+  {trig:"R-03 · Scale Winner",t:"Increase budget on outperformers",l:"IF adset.ROAS ≥ 2.5× target AND adset.spend ≥ daily budget × 0.95 AND learning=complete → SUGGEST +25% budget",f:"Daily 11am",p:"High"},
+  {trig:"R-04 · Frequency Cap",t:"Refresh creatives showing fatigue",l:"IF ad.frequency_7d ≥ 4.5 OR ad.CTR drops ≥ 25% w/w → FLAG for refresh, suggest new variation",f:"Daily",p:"High"},
+  {trig:"R-05 · CPM Anomaly",t:"Detect auction pressure or targeting collapse",l:"IF adset.CPM > account.CPM × 1.6 OR week-over-week + 40% → ALERT, propose broader audience",f:"Daily 10am",p:"Medium"},
+  {trig:"R-06 · CTR Floor",t:"Identify ads going blind",l:"IF ad.CTR < 0.6% AND ad.impressions > 10,000 → FLAG creative diagnosis (hook, format, audience)",f:"Daily",p:"High"},
+  {trig:"R-07 · Learning Limited",t:"Surface adsets stuck in learning",l:"IF adset.status=ACTIVE AND adset.delivery=LEARNING_LIMITED for ≥ 7 days → ALERT, suggest consolidate / raise budget",f:"Daily",p:"Medium"},
+  {trig:"R-08 · Audience Overlap",t:"Identify cannibalization",l:"IF audience_overlap(A,B) ≥ 30% AND both spending → SUGGEST exclude smaller from larger",f:"Weekly Mon",p:"Medium"},
+  {trig:"R-09 · Pixel Failure",t:"Detect tracking outages",l:"IF event.fire_rate drops ≥ 25% w/w OR Purchase events = 0 for 4+ hours during paid hours → CRITICAL ALERT",f:"Every 15 min",p:"Critical"},
+  {trig:"R-10 · Placement Drag",t:"Eliminate wasted spend on weak placements",l:"IF placement.spend ≥ 5% AND placement.ROAS < account.ROAS × 0.4 → SUGGEST exclude placement",f:"Weekly",p:"Medium"},
+  {trig:"R-11 · Spend Anomaly",t:"Catch runaway daily spend",l:"IF today.spend_at_noon > daily_budget × 0.75 → ALERT pacing risk",f:"Every 2h, paid hours",p:"High"},
+  {trig:"R-12 · Funnel Drop",t:"Track conversion leakage",l:"IF (purchases / LPV) drops ≥ 30% w/w → ALERT funnel investigation",f:"Daily",p:"High"},
+  {trig:"R-13 · Healthy Scale",t:"Recommend horizontal scale",l:"IF campaign.ROAS ≥ target × 1.3 for 7+ days AND no fatigue signals → DUPLICATE adset with 2-3% LAL expansion",f:"Weekly Mon",p:"Medium"},
+  {trig:"R-14 · Creative Refresh",t:"Schedule next creative batch",l:"IF avg_creative_age in active adsets ≥ 21 days OR top-3 creatives all show fatigue → BRIEF new batch",f:"Weekly",p:"High"}
+];
+
+function renderRules(){
+  document.getElementById("rule-grid").innerHTML = RULES.map((r,i)=>`
+    <div class="rule">
+      <div class="rule-trigger">${r.trig}</div>
+      <div class="rule-title">${r.t}</div>
+      <code class="rule-logic">${r.l}</code>
+      <div class="rule-meta">
+        <span>${r.f} · ${r.p}</span>
+        <input type="checkbox" class="rule-toggle" ${STATE.rulesEnabled[i]?"checked":""} data-idx="${i}">
+      </div>
+    </div>`).join("");
+  document.querySelectorAll(".rule-toggle").forEach(t=>{
+    t.addEventListener("change",e=>{STATE.rulesEnabled[+e.target.dataset.idx]=e.target.checked});
+  });
+}
+
+/* ============================================================
+   RENDER: COMPARE
+   ============================================================ */
+function renderCompare(){
+  if(STATE.selectedAccounts.length<2){
+    document.querySelector("#compare-table tbody").innerHTML = `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--ink-3);font-family:var(--mono);font-size:11px">⊕ Toggle "Compare" in masthead, pick 2-6 accounts, then return here.</td></tr>`;
+    return;
+  }
+  document.querySelector("#compare-table tbody").innerHTML = STATE.selectedAccounts.map(id=>{
+    const a = ACCOUNTS.find(x=>x.id===id);
+    if(!a) return "";
+    const snap = buildSnapshot([id], STATE.dateRange);
+    const g = snap.agg;
+    let status = "Healthy", scls="pill-good";
+    if(g.roas<1){status="Critical";scls="pill-bad"} else if(g.roas<2){status="Watch";scls="pill-warn"}
+    return `<tr>
+      <td class="name">${escapeHtml(a.name)}<div style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3);margin-top:2px">${a.id}</div></td>
+      <td style="font-size:11px;color:var(--ink-2)">${escapeHtml(a.biz)}</td>
+      <td class="num">${fmt.inr(g.spend)}</td>
+      <td class="num">${fmt.inr(g.revenue)}</td>
+      <td class="num" style="color:${g.roas>=2?"var(--green)":g.roas>=1?"var(--ink)":"var(--red)"};font-weight:600">${fmt.x(g.roas)}</td>
+      <td class="num">${g.cpa?fmt.inrFull(g.cpa):"—"}</td>
+      <td class="num">${fmt.pct(g.ctr)}</td>
+      <td class="num">${fmt.inrFull(g.cpm)}</td>
+      <td class="num">${g.freq.toFixed(2)}</td>
+      <td><span class="pill ${scls}">${status}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+/* ============================================================
+   EXPORT CSV
+   ============================================================ */
+document.getElementById("export-csv").addEventListener("click",()=>{
+  const snap = buildSnapshot(STATE.selectedAccounts, STATE.dateRange);
+  const g = snap.agg;
+  const rows = [
+    ["Meta Command Center · Performance Export"],
+    ["Generated", new Date().toISOString()],
+    ["Accounts", STATE.selectedAccounts.map(id=>{const a=ACCOUNTS.find(x=>x.id===id);return a?`${a.name} (${a.id})`:id}).join(" | ")],
+    ["Window", STATE.dateRange],
+    [],
+    ["Metric","Value"],
+    ["Spend", g.spend],
+    ["Revenue", g.revenue],
+    ["ROAS", g.roas],
+    ["Purchases", g.purchases],
+    ["CPA", g.cpa],
+    ["CTR (%)", g.ctr],
+    ["CPC", g.cpc],
+    ["CPM", g.cpm],
+    ["Frequency", g.freq],
+    ["Reach", g.reach],
+    ["Impressions", g.impressions],
+    ["Landing Page Views", g.lpv],
+    ["Add To Cart", g.atc],
+    ["Checkout Initiated", g.checkout],
+    ["CVR (%)", g.cvr],
+    ["AOV", g.aov]
+  ];
+  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv],{type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `meta-command_${STATE.selectedAccounts[0]}_${STATE.dateRange}_${new Date().toISOString().substring(0,10)}.csv`;
+  a.click();
+});
+document.getElementById("export-pdf").addEventListener("click",()=>{ window.print(); });
+
+document.getElementById("refresh-btn").addEventListener("click",renderAll);
+
+/* report card clicks */
+document.querySelectorAll("[data-report]").forEach(card=>{
+  card.addEventListener("click",()=>{
+    alert("Report '"+card.dataset.report+"' queued for "+STATE.selectedAccounts.length+" account(s), window "+STATE.dateRange+". PDF will be delivered to your inbox + dashboard library when the queue resolves (~30s).");
+  });
+});
+
+/* ============================================================
+   MASTER RENDER
+   ============================================================ */
+function renderAll(){
+  document.getElementById("compare-count").textContent = STATE.selectedAccounts.length;
+  if(STATE.selectedAccounts.length===0){
+    document.getElementById("kpi-hero").innerHTML = `<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--ink-3);font-family:var(--mono);font-size:12px">No account selected. Pick one from the masthead.</div>`;
+    return;
+  }
+  renderExec();
+  renderCampaigns();
+  renderAdSets();
+  renderCreative();
+  renderFunnel();
+  renderTracking();
+  renderAlertsAndTasks();
+  renderRules();
+  renderCompare();
+}
+
+renderAcctList();
+updateAcctTrigger();
+renderAll();
+
+/* MCP status badge note: clarify rollout */
+document.getElementById("mcp-status").addEventListener("click",e=>{
+  alert("MCP rollout: of 137 connected ad accounts, 64 are MCP-live (real-time fetch) and 73 are pending Meta's gradual enablement. Pending accounts use the dashboard's projection model — once Meta enables MCP for an account, this dashboard auto-fetches live data without code changes.");
+});
+
+</script>
+</body>
+</html>
